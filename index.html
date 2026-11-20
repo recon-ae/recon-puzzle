@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>RECON | Liquid Glass Puzzle</title>
+    <style>
+        :root {
+            --bg-color: #000000;
+            --cyan-neon: #00f3ff;
+            --purple-neon: #9d00ff;
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-highlight: rgba(255, 255, 255, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Orqa fondagi suzuvchi neon nurlar */
+        .ambient-glow {
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: 0;
+            opacity: 0.45;
+            animation: float 10s infinite alternate ease-in-out;
+        }
+
+        .glow-purple {
+            background: var(--purple-neon);
+            top: 10%;
+            left: 15%;
+        }
+
+        .glow-cyan {
+            background: var(--cyan-neon);
+            bottom: 10%;
+            right: 15%;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -40px) scale(1.15); }
+        }
+
+        /* Asosiy Liquid Glass oyna */
+        .glass-container {
+            position: relative;
+            z-index: 1;
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-top: 1px solid var(--glass-highlight);
+            border-left: 1px solid var(--glass-highlight);
+            border-radius: 28px;
+            padding: 28px;
+            width: 92%;
+            max-width: 400px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8), 
+                        inset 0 0 20px rgba(255, 255, 255, 0.02);
+            animation: slideDown 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .brand {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--cyan-neon), var(--purple-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stats {
+            display: flex;
+            gap: 12px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            padding: 6px 12px;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 68px;
+        }
+
+        .stat-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--cyan-neon);
+            margin-top: 2px;
+        }
+
+        /* Pazl maydoni */
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            aspect-ratio: 1 / 1;
+        }
+
+        .tile {
+            background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.01));
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .tile:hover {
+            border-color: var(--cyan-neon);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.25);
+            transform: scale(1.03);
+        }
+
+        .tile:active {
+            transform: scale(0.95);
+        }
+
+        /* To'g'ri joyiga tushgan katakcha yoritiladi */
+        .tile.correct {
+            border-color: rgba(0, 243, 255, 0.4);
+            color: var(--cyan-neon);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        .tile.empty {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            cursor: default;
+            backdrop-filter: none;
+        }
+
+        .tile.empty:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Tugmalar */
+        .controls {
+            margin-top: 22px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.15), rgba(157, 0, 255, 0.15));
+            border-color: rgba(0, 243, 255, 0.4);
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 20px rgba(157, 0, 255, 0.3);
+            border-color: var(--purple-neon);
+        }
+
+        /* G'alaba oynasi */
+        .win-modal {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(16px);
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            z-index: 10;
+        }
+
+        .win-modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .win-title {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--cyan-neon), var(--purple-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .win-desc {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow glow-purple"></div>
+    <div class="ambient-glow glow-cyan"></div>
+
+    <div class="glass-container">
+        <div class="header">
+            <div class="brand">RECON</div>
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-label">Qadam</div>
+                    <div class="stat-value" id="moves">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Vaqt</div>
+                    <div class="stat-value" id="timer">00:00</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="puzzle-grid" id="grid"></div>
+
+        <div class="controls">
+            <button class="btn btn-primary" onclick="initGame()">Aralashtirish</button>
+        </div>
+
+        <div class="win-modal" id="winModal">
+            <div class="win-title">G‘ALABA!</div>
+            <div class="win-desc" id="winStats">Siz pazlni muvaffaqiyatli yig‘dingiz!</div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="initGame()">Yana o‘ynash</button>
+        </div>
+    </div>
+
+    <script>
+        const gridElement = document.getElementById('grid');
+        const movesElement = document.getElementById('moves');
+        const timerElement = document.getElementById('timer');
+        const winModal = document.getElementById('winModal');
+        const winStats = document.getElementById('winStats');
+
+        let board = [];
+        let moves = 0;
+        let seconds = 0;
+        let timerInterval = null;
+        let isPlaying = false;
+
+        // O'yinni boshlash va katakchalarni hal qilinadigan darajada aralashtirish
+        function initGame() {
+            winModal.classList.remove('active');
+            clearInterval(timerInterval);
+            moves = 0;
+            seconds = 0;
+            isPlaying = false;
+            movesElement.textContent = '0';
+            timerElement.textContent = '00:00';
+
+            // 1 dan 15 gacha raqamlar va oxirida bo'sh joy (0)
+            board = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0];
+
+            // Yechib bo'lmaydigan holat tushib qolmasligi uchun haqiqiy yurishlar bilan aralashtiramiz
+            let emptyIdx = 15;
+            let previousIdx = -1;
+            for (let i = 0; i < 160; i++) {
+                const neighbors = getNeighbors(emptyIdx).filter(idx => idx !== previousIdx);
+                const randomNeighbor = neighbors[Math.floor(Math.random() * neighbors.length)];
+                [board[emptyIdx], board[randomNeighbor]] = [board[randomNeighbor], board[emptyIdx]];
+                previousIdx = emptyIdx;
+                emptyIdx = randomNeighbor;
+            }
+
+            renderBoard();
+        }
+
+        function getNeighbors(index) {
+            const neighbors = [];
+            const row = Math.floor(index / 4);
+            const col = index % 4;
+
+            if (row > 0) neighbors.push(index - 4); // tepa
+            if (row < 3) neighbors.push(index + 4); // past
+            if (col > 0) neighbors.push(index - 1); // chap
+            if (col < 3) neighbors.push(index + 1); // o'ng
+
+            return neighbors;
+        }
+
+        function startTimer() {
+            if (isPlaying) return;
+            isPlaying = true;
+            timerInterval = setInterval(() => {
+                seconds++;
+                const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
+                const secs = String(seconds % 60).padStart(2, '0');
+                timerElement.textContent = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function renderBoard() {
+            gridElement.innerHTML = '';
+            board.forEach((value, index) => {
+                const tile = document.createElement('div');
+                tile.className = 'tile';
+
+                if (value === 0) {
+                    tile.classList.add('empty');
+                } else {
+                    tile.textContent = value;
+                    if (value === index + 1) {
+                        tile.classList.add('correct');
+                    }
+                    tile.addEventListener('click', () => handleTileClick(index));
+                }
+
+                gridElement.appendChild(tile);
+            });
+        }
+
+        function handleTileClick(index) {
+            const emptyIndex = board.indexOf(0);
+            const validMoves = getNeighbors(emptyIndex);
+
+            if (validMoves.includes(index)) {
+                startTimer();
+                [board[emptyIndex], board[index]] = [board[index], board[emptyIndex]];
+                moves++;
+                movesElement.textContent = moves;
+                renderBoard();
+                checkWin();
+            }
+        }
+
+        // Klaviatura strelkalari bilan ham boshqarish imkoniyati
+        document.addEventListener('keydown', (e) => {
+            if (winModal.classList.contains('active')) return;
+            const emptyIndex = board.indexOf(0);
+            const row = Math.floor(emptyIndex / 4);
+            const col = emptyIndex % 4;
+            let targetIndex = -1;
+
+            if (e.key === 'ArrowUp' && row < 3) targetIndex = emptyIndex + 4;
+            if (e.key === 'ArrowDown' && row > 0) targetIndex = emptyIndex - 4;
+            if (e.key === 'ArrowLeft' && col < 3) targetIndex = emptyIndex + 1;
+            if (e.key === 'ArrowRight' && col > 0) targetIndex = emptyIndex - 1;
+
+            if (targetIndex !== -1) {
+                e.preventDefault();
+                handleTileClick(targetIndex);
+            }
+        });
+
+        function checkWin() {
+            for (let i = 0; i < 15; i++) {
+                if (board[i] !== i + 1) return;
+            }
+            clearInterval(timerInterval);
+            winStats.innerHTML = `Sarflangan vaqt: <b>${timerElement.textContent}</b><br>Jami qadamlar: <b>${moves} ta</b>`;
+            setTimeout(() => {
+                winModal.classList.add('active');
+            }, 250);
+        }
+
+        // Sahifa ochilganda ishga tushirish
+        initGame();
+    </script>
+</body>
+</html>
