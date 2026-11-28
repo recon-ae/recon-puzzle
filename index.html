@@ -3,16 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>RECON | Liquid Glass Puzzle</title>
+    <title>RECON | iPhone Liquid Glass 2048</title>
     <style>
         :root {
-            --bg-color: #04050a;
-            --cyan-neon: #00f3ff;
-            --purple-neon: #9d00ff;
-            --pink-neon: #ff2a85;
-            --glass-bg: rgba(255, 255, 255, 0.045);
-            --glass-border: rgba(255, 255, 255, 0.12);
-            --glass-highlight: rgba(255, 255, 255, 0.32);
+            --bg-top: #eef4ff;
+            --bg-bottom: #dfe9fb;
+            --glass-surface: rgba(255, 255, 255, 0.58);
+            --glass-tile: rgba(255, 255, 255, 0.72);
+            --glass-border: rgba(255, 255, 255, 0.85);
+            --glass-stroke: rgba(15, 23, 42, 0.08);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent-blue: #007aff;
+            --accent-indigo: #5856d6;
             --gap: 10px;
         }
 
@@ -20,305 +23,314 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            background: radial-gradient(circle at 50% 0%, #0e1226 0%, var(--bg-color) 70%);
-            color: #ffffff;
             min-height: 100vh;
+            background: linear-gradient(155deg, var(--bg-top) 0%, #f7f9ff 48%, var(--bg-bottom) 100%);
+            color: var(--text-main);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             overflow: hidden;
             position: relative;
+            padding: 16px;
         }
 
-        /* Orqa fondagi suzuvchi neon nurlar */
-        .ambient-glow {
+        /* Yorug' shisha pufaklari / suzuvchi yorug'lik linzalari */
+        .orb {
             position: absolute;
+            border-radius: 50%;
+            filter: blur(55px);
+            pointer-events: none;
+            z-index: 0;
+            animation: drift 12s infinite alternate ease-in-out;
+        }
+
+        .orb-1 {
             width: 340px;
             height: 340px;
-            border-radius: 50%;
-            filter: blur(115px);
-            z-index: 0;
-            opacity: 0.42;
-            pointer-events: none;
-            animation: float 11s infinite alternate ease-in-out;
+            background: radial-gradient(circle, rgba(0, 122, 255, 0.28), rgba(90, 200, 250, 0.08));
+            top: -40px;
+            left: -30px;
         }
 
-        .glow-purple {
-            background: var(--purple-neon);
-            top: 8%;
-            left: 12%;
+        .orb-2 {
+            width: 360px;
+            height: 360px;
+            background: radial-gradient(circle, rgba(175, 82, 222, 0.24), rgba(255, 255, 255, 0.1));
+            bottom: -50px;
+            right: -30px;
+            animation-delay: -6s;
         }
 
-        .glow-cyan {
-            background: var(--cyan-neon);
-            bottom: 8%;
-            right: 12%;
-            animation-delay: -5s;
-        }
-
-        .glow-pink {
+        .orb-3 {
             width: 240px;
             height: 240px;
-            background: var(--pink-neon);
-            top: 55%;
-            left: 50%;
-            transform: translateX(-50%);
-            opacity: 0.2;
-            animation-delay: -8s;
+            background: radial-gradient(circle, rgba(52, 199, 89, 0.18), rgba(255, 255, 255, 0));
+            top: 45%;
+            left: 55%;
+            animation-delay: -3s;
         }
 
-        @keyframes float {
+        @keyframes drift {
             0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(35px, -45px) scale(1.15); }
+            100% { transform: translate(24px, -28px) scale(1.08); }
         }
 
-        /* Asosiy Liquid Glass oyna */
-        .glass-container {
+        /* Asosiy iPhone Liquid Glass oynasi */
+        .glass-shell {
             position: relative;
             z-index: 1;
-            background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
-            backdrop-filter: blur(28px) saturate(150%);
-            -webkit-backdrop-filter: blur(28px) saturate(150%);
-            border: 1px solid var(--glass-border);
-            border-top: 1px solid var(--glass-highlight);
-            border-left: 1px solid var(--glass-highlight);
-            border-radius: 30px;
-            padding: 26px;
-            width: 92%;
-            max-width: 410px;
+            width: 100%;
+            max-width: 416px;
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.42));
+            backdrop-filter: blur(40px) saturate(190%);
+            -webkit-backdrop-filter: blur(40px) saturate(190%);
+            border-radius: 34px;
+            padding: 24px;
+            border: 1.5px solid var(--glass-border);
             box-shadow:
-                0 30px 60px rgba(0, 0, 0, 0.85),
-                0 0 0 1px rgba(0, 243, 255, 0.06),
-                inset 0 1px 0 rgba(255, 255, 255, 0.18),
-                inset 0 -10px 25px rgba(157, 0, 255, 0.08);
-            animation: slideDown 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+                0 24px 60px rgba(15, 23, 42, 0.12),
+                0 6px 18px rgba(0, 122, 255, 0.08),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+                inset 0 -2px 8px rgba(255, 255, 255, 0.5);
+            animation: appear 0.55s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-28px) scale(0.98); }
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(18px) scale(0.97); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        .header {
+        .top-bar {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
-            gap: 10px;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
         }
 
-        .brand-wrap {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .brand {
-            font-size: 1.45rem;
-            font-weight: 850;
-            letter-spacing: 2.5px;
-            background: linear-gradient(90deg, var(--cyan-neon), #b266ff, var(--pink-neon));
+        .title-group .logo {
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(120deg, #0f172a, #007aff, #5856d6);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            line-height: 1.1;
+            line-height: 1.05;
         }
 
-        .sub-brand {
-            font-size: 0.68rem;
-            color: rgba(255, 255, 255, 0.45);
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            margin-top: 3px;
-        }
-
-        .right-controls {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .stats {
-            display: flex;
-            gap: 8px;
-        }
-
-        .stat-box {
-            background: rgba(255, 255, 255, 0.035);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 6px 10px;
-            border-radius: 13px;
-            text-align: center;
-            min-width: 58px;
-        }
-
-        .stat-label {
-            font-size: 0.6rem;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.5);
-            letter-spacing: 0.8px;
-        }
-
-        .stat-value {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--cyan-neon);
+        .title-group .caption {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-muted);
             margin-top: 2px;
+        }
+
+        .score-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .score-card {
+            background: rgba(255, 255, 255, 0.62);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow:
+                0 6px 16px rgba(15, 23, 42, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            padding: 7px 12px;
+            min-width: 68px;
+            text-align: center;
+        }
+
+        .score-label {
+            font-size: 0.62rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+        }
+
+        .score-val {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-top: 1px;
             font-variant-numeric: tabular-nums;
         }
 
-        .icon-btn {
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
-            border: 1px solid var(--glass-border);
-            background: rgba(255, 255, 255, 0.04);
-            color: rgba(255, 255, 255, 0.85);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-size: 1rem;
-        }
-
-        .icon-btn:hover {
-            border-color: var(--cyan-neon);
-            color: var(--cyan-neon);
-            box-shadow: 0 0 14px rgba(0, 243, 255, 0.2);
-        }
-
-        /* Pazl maydoni */
-        .puzzle-board {
+        /* O'yin maydoni */
+        .board-frame {
             position: relative;
-            background: rgba(0, 0, 0, 0.48);
-            padding: var(--gap);
-            border-radius: 22px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.7);
-            aspect-ratio: 1 / 1;
             width: 100%;
+            aspect-ratio: 1 / 1;
+            background: rgba(255, 255, 255, 0.42);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 24px;
+            padding: var(--gap);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                inset 0 2px 10px rgba(15, 23, 42, 0.06),
+                0 10px 24px rgba(15, 23, 42, 0.05);
+            touch-action: none;
         }
 
-        .board-inner {
+        .board-grid {
             position: relative;
             width: 100%;
             height: 100%;
+        }
+
+        .cell-bg {
+            position: absolute;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.36);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.04);
         }
 
         .tile {
             position: absolute;
             top: 0;
             left: 0;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02));
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-top: 1px solid rgba(255, 255, 255, 0.36);
             border-radius: 15px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
-            font-weight: 750;
-            color: #ffffff;
-            cursor: pointer;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: var(--glass-tile);
+            backdrop-filter: blur(22px) saturate(170%);
+            -webkit-backdrop-filter: blur(22px) saturate(170%);
+            border: 1px solid rgba(255, 255, 255, 0.92);
             box-shadow:
-                0 8px 20px rgba(0, 0, 0, 0.45),
-                inset 0 1px 1px rgba(255, 255, 255, 0.25);
-            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                        box-shadow 0.2s ease,
-                        border-color 0.2s ease,
-                        color 0.2s ease;
+                0 8px 20px rgba(15, 23, 42, 0.09),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+            transition: transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1);
             will-change: transform;
+            overflow: hidden;
         }
 
-        /* Shisha yaltiroq chizig'i */
-        .tile::before {
+        /* Yuqori shisha yaltiroq nuri */
+        .tile::after {
             content: "";
             position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            background: linear-gradient(120deg, rgba(255, 255, 255, 0.18) 0%, transparent 45%);
+            top: 0;
+            left: -20%;
+            width: 140%;
+            height: 48%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
             pointer-events: none;
         }
 
-        .tile:hover {
-            border-color: rgba(0, 243, 255, 0.65);
-            box-shadow:
-                0 10px 24px rgba(0, 0, 0, 0.55),
-                0 0 16px rgba(0, 243, 255, 0.22);
+        .tile.pop {
+            animation: popMerge 0.2s cubic-bezier(0.22, 1.4, 0.36, 1);
         }
 
-        .tile.movable {
-            border-color: rgba(178, 102, 255, 0.35);
+        .tile.spawn {
+            animation: spawnIn 0.18s ease-out;
         }
 
-        .tile.correct {
-            background: linear-gradient(145deg, rgba(0, 243, 255, 0.14), rgba(157, 0, 255, 0.06));
-            border-color: rgba(0, 243, 255, 0.48);
-            color: var(--cyan-neon);
-            text-shadow: 0 0 12px rgba(0, 243, 255, 0.55);
+        @keyframes popMerge {
+            0% { scale: 1; }
+            50% { scale: 1.11; }
+            100% { scale: 1; }
         }
 
-        /* Tugmalar */
-        .controls {
-            margin-top: 20px;
+        @keyframes spawnIn {
+            0% { scale: 0.72; opacity: 0.4; }
+            100% { scale: 1; opacity: 1; }
+        }
+
+        /* Qiymatlarga mos yorug' shisha tuslari */
+        .v-2    { background: rgba(255, 255, 255, 0.78); color: #0f172a; font-size: 1.5rem; }
+        .v-4    { background: rgba(224, 242, 254, 0.82); color: #0369a1; font-size: 1.5rem; }
+        .v-8    { background: rgba(219, 234, 254, 0.85); color: #1d4ed8; font-size: 1.5rem; }
+        .v-16   { background: rgba(224, 231, 255, 0.86); color: #4338ca; font-size: 1.45rem; }
+        .v-32   { background: rgba(243, 232, 255, 0.88); color: #7e22ce; font-size: 1.45rem; }
+        .v-64   { background: rgba(252, 231, 243, 0.88); color: #be185d; font-size: 1.45rem; }
+        .v-128  { background: linear-gradient(135deg, rgba(0, 122, 255, 0.24), rgba(255, 255, 255, 0.82)); color: #0055cc; font-size: 1.3rem; }
+        .v-256  { background: linear-gradient(135deg, rgba(88, 86, 214, 0.25), rgba(255, 255, 255, 0.82)); color: #3f3cb8; font-size: 1.3rem; }
+        .v-512  { background: linear-gradient(135deg, rgba(175, 82, 222, 0.26), rgba(255, 255, 255, 0.84)); color: #7c1fa2; font-size: 1.3rem; }
+        .v-1024 { background: linear-gradient(135deg, rgba(255, 149, 0, 0.28), rgba(255, 255, 255, 0.85)); color: #b45309; font-size: 1.12rem; }
+        .v-2048 {
+            background: linear-gradient(135deg, rgba(0, 122, 255, 0.85), rgba(175, 82, 222, 0.85));
+            color: #ffffff;
+            font-size: 1.12rem;
+            box-shadow: 0 10px 26px rgba(0, 122, 255, 0.35), inset 0 1.5px 1px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Pastki tugmalar */
+        .actions {
+            margin-top: 18px;
             display: flex;
             gap: 10px;
         }
 
-        .btn {
+        .glass-btn {
             flex: 1;
             padding: 13px 16px;
-            border-radius: 15px;
-            border: 1px solid var(--glass-border);
-            background: rgba(255, 255, 255, 0.05);
-            color: #fff;
+            border-radius: 17px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.68);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            color: var(--text-main);
             font-size: 0.92rem;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.22s ease;
-            letter-spacing: 0.4px;
+            box-shadow:
+                0 6px 16px rgba(15, 23, 42, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            transition: transform 0.16s ease, background 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .btn-primary {
-            background: linear-gradient(135deg, rgba(0, 243, 255, 0.16), rgba(157, 0, 255, 0.18));
-            border-color: rgba(0, 243, 255, 0.42);
-            box-shadow: 0 6px 20px rgba(0, 243, 255, 0.08);
-        }
-
-        .btn:hover {
-            background: rgba(255, 255, 255, 0.11);
-            box-shadow: 0 0 22px rgba(157, 0, 255, 0.28);
-            border-color: var(--purple-neon);
+        .glass-btn:hover {
+            background: rgba(255, 255, 255, 0.88);
+            box-shadow: 0 10px 22px rgba(0, 122, 255, 0.14), inset 0 1px 0 #fff;
             transform: translateY(-1px);
         }
 
-        .btn:active {
-            transform: translateY(0) scale(0.98);
+        .glass-btn:active {
+            transform: scale(0.97);
         }
 
-        .hint-text {
+        .glass-btn.primary {
+            background: linear-gradient(135deg, rgba(0, 122, 255, 0.88), rgba(88, 86, 214, 0.88));
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.55);
+            box-shadow: 0 8px 20px rgba(0, 122, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+
+        .glass-btn.primary:hover {
+            filter: brightness(1.05);
+        }
+
+        .footer-note {
             margin-top: 12px;
             text-align: center;
-            font-size: 0.75rem;
-            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.74rem;
+            font-weight: 500;
+            color: var(--text-muted);
         }
 
-        /* G'alaba oynasi */
-        .win-modal {
+        /* Yakuniy oyna (G'alaba / O'yin tugadi) */
+        .overlay {
             position: absolute;
             inset: 0;
-            background: rgba(4, 5, 10, 0.88);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 30px;
+            border-radius: 34px;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -327,307 +339,343 @@
             padding: 28px;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.35s ease;
-            z-index: 20;
+            transition: opacity 0.28s ease;
+            z-index: 30;
         }
 
-        .win-modal.active {
+        .overlay.active {
             opacity: 1;
             pointer-events: all;
         }
 
-        .win-badge {
-            font-size: 0.72rem;
+        .overlay-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--cyan-neon);
-            background: rgba(0, 243, 255, 0.1);
-            border: 1px solid rgba(0, 243, 255, 0.3);
+            letter-spacing: 1.2px;
+            color: var(--accent-blue);
+            background: rgba(0, 122, 255, 0.12);
             padding: 5px 12px;
             border-radius: 999px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
-        .win-title {
-            font-size: 2.1rem;
+        .overlay-title {
+            font-size: 2rem;
             font-weight: 850;
-            background: linear-gradient(90deg, var(--cyan-neon), var(--purple-neon), var(--pink-neon));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 12px;
+            color: var(--text-main);
+            margin-bottom: 8px;
         }
 
-        .win-desc {
-            color: rgba(255, 255, 255, 0.78);
-            margin-bottom: 24px;
-            font-size: 0.96rem;
-            line-height: 1.6;
+        .overlay-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 22px;
         }
     </style>
 </head>
 <body>
 
-    <div class="ambient-glow glow-purple"></div>
-    <div class="ambient-glow glow-cyan"></div>
-    <div class="ambient-glow glow-pink"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
 
-    <div class="glass-container">
-        <div class="header">
-            <div class="brand-wrap">
-                <div class="brand">RECON</div>
-                <div class="sub-brand">Liquid Glass</div>
+    <div class="glass-shell">
+        <div class="top-bar">
+            <div class="title-group">
+                <div class="logo">RECON 2048</div>
+                <div class="caption">iOS Liquid Glass</div>
             </div>
 
-            <div class="right-controls">
-                <div class="stats">
-                    <div class="stat-box">
-                        <div class="stat-label">Qadam</div>
-                        <div class="stat-value" id="moves">0</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-label">Vaqt</div>
-                        <div class="stat-value" id="timer">00:00</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-label">Rekord</div>
-                        <div class="stat-value" id="best">—</div>
-                    </div>
+            <div class="score-row">
+                <div class="score-card">
+                    <div class="score-label">Ball</div>
+                    <div class="score-val" id="score">0</div>
                 </div>
-                <button class="icon-btn" id="soundToggle" title="Ovozni yoqish/o‘chirish" aria-label="Ovoz">🔊</button>
+                <div class="score-card">
+                    <div class="score-label">Rekord</div>
+                    <div class="score-val" id="best">0</div>
+                </div>
             </div>
         </div>
 
-        <div class="puzzle-board">
-            <div class="board-inner" id="boardInner"></div>
+        <div class="board-frame" id="boardFrame">
+            <div class="board-grid" id="boardGrid"></div>
         </div>
 
-        <div class="controls">
-            <button class="btn btn-primary" onclick="initGame()">Yangi o‘yin / Aralashtirish</button>
+        <div class="actions">
+            <button class="glass-btn" id="soundBtn">🔊 Ovoz</button>
+            <button class="glass-btn primary" onclick="newGame()">Yangi o‘yin</button>
         </div>
 
-        <div class="hint-text">Katakchani bosing yoki ↑ ↓ ← → strelkalaridan foydalaning</div>
+        <div class="footer-note">Suring (swipe) yoki ↑ ↓ ← → tugmalarini bosing</div>
 
-        <div class="win-modal" id="winModal">
-            <div class="win-badge">Tizim yakunlandi</div>
-            <div class="win-title">G‘ALABA!</div>
-            <div class="win-desc" id="winStats">Siz pazlni muvaffaqiyatli yig‘dingiz!</div>
-            <button class="btn btn-primary" style="width: 100%;" onclick="initGame()">Yana o‘ynash</button>
+        <div class="overlay" id="overlay">
+            <div class="overlay-badge" id="overlayBadge">Holat</div>
+            <div class="overlay-title" id="overlayTitle">Yakunlandi</div>
+            <div class="overlay-desc" id="overlayDesc">Natijangiz saqlandi.</div>
+            <button class="glass-btn primary" style="width: 100%;" onclick="newGame()">Qayta boshlash</button>
         </div>
     </div>
 
     <script>
-        const boardInner = document.getElementById('boardInner');
-        const movesElement = document.getElementById('moves');
-        const timerElement = document.getElementById('timer');
-        const bestElement = document.getElementById('best');
-        const winModal = document.getElementById('winModal');
-        const winStats = document.getElementById('winStats');
-        const soundToggle = document.getElementById('soundToggle');
+        const boardFrame = document.getElementById('boardFrame');
+        const boardGrid = document.getElementById('boardGrid');
+        const scoreEl = document.getElementById('score');
+        const bestEl = document.getElementById('best');
+        const overlay = document.getElementById('overlay');
+        const overlayBadge = document.getElementById('overlayBadge');
+        const overlayTitle = document.getElementById('overlayTitle');
+        const overlayDesc = document.getElementById('overlayDesc');
+        const soundBtn = document.getElementById('soundBtn');
 
+        const SIZE = 4;
         const GAP = 10;
-        const BEST_KEY = 'recon_liquid_puzzle_best_moves';
+        const BEST_KEY = 'recon_ios_glass_2048_best';
 
-        let board = [];
-        let tileElements = new Map();
-        let moves = 0;
-        let seconds = 0;
-        let timerInterval = null;
-        let isPlaying = false;
-        let soundEnabled = true;
+        let grid = [];
+        let score = 0;
+        let best = Number(localStorage.getItem(BEST_KEY) || 0);
+        let won2048 = false;
+        let soundOn = true;
         let audioCtx = null;
 
-        function playTone(freq = 520, duration = 0.06, type = 'sine', gainVal = 0.05) {
-            if (!soundEnabled) return;
+        function beep(freq = 540, dur = 0.05, gainPeak = 0.04) {
+            if (!soundOn) return;
             try {
-                if (!audioCtx) {
-                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                }
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
-                osc.type = type;
+                osc.type = 'sine';
                 osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                gain.gain.setValueAtTime(gainPeak, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
                 osc.start();
-                osc.stop(audioCtx.currentTime + duration);
+                osc.stop(audioCtx.currentTime + dur);
             } catch (_) {}
         }
 
-        function playWinSound() {
-            if (!soundEnabled) return;
-            [523.25, 659.25, 783.99, 1046.5].forEach((note, idx) => {
-                setTimeout(() => playTone(note, 0.16, 'triangle', 0.07), idx * 90);
-            });
-        }
-
-        soundToggle.addEventListener('click', () => {
-            soundEnabled = !soundEnabled;
-            soundToggle.textContent = soundEnabled ? '🔊' : '🔇';
-            if (soundEnabled) playTone(600, 0.07);
+        soundBtn.addEventListener('click', () => {
+            soundOn = !soundOn;
+            soundBtn.textContent = soundOn ? '🔊 Ovoz' : '🔇 O‘chiq';
+            if (soundOn) beep(620, 0.06);
         });
 
-        function updateBestDisplay() {
-            const saved = localStorage.getItem(BEST_KEY);
-            bestElement.textContent = saved ? `${saved}` : '—';
+        function buildBackgroundCells() {
+            boardGrid.innerHTML = '';
+            const size = boardGrid.clientWidth;
+            if (!size) return;
+            const tileSize = (size - GAP * (SIZE - 1)) / SIZE;
+
+            for (let r = 0; r < SIZE; r++) {
+                for (let c = 0; c < SIZE; c++) {
+                    const bg = document.createElement('div');
+                    bg.className = 'cell-bg';
+                    bg.style.width = `${tileSize}px`;
+                    bg.style.height = `${tileSize}px`;
+                    bg.style.transform = `translate3d(${c * (tileSize + GAP)}px, ${r * (tileSize + GAP)}px, 0)`;
+                    boardGrid.appendChild(bg);
+                }
+            }
         }
 
-        function initGame() {
-            winModal.classList.remove('active');
-            clearInterval(timerInterval);
-            moves = 0;
-            seconds = 0;
-            isPlaying = false;
-            movesElement.textContent = '0';
-            timerElement.textContent = '00:00';
-            updateBestDisplay();
+        function newGame() {
+            overlay.classList.remove('active');
+            grid = Array.from({ length: SIZE }, () => Array(SIZE).fill(0));
+            score = 0;
+            won2048 = false;
+            scoreEl.textContent = '0';
+            bestEl.textContent = best;
+            buildBackgroundCells();
+            spawnTile();
+            spawnTile();
+            renderTiles();
+        }
 
-            board = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0];
+        function spawnTile() {
+            const empty = [];
+            for (let r = 0; r < SIZE; r++) {
+                for (let c = 0; c < SIZE; c++) {
+                    if (grid[r][c] === 0) empty.push({ r, c });
+                }
+            }
+            if (!empty.length) return null;
+            const chosen = empty[Math.floor(Math.random() * empty.length)];
+            const val = Math.random() < 0.9 ? 2 : 4;
+            grid[chosen.r][chosen.c] = val;
+            return { ...chosen, val };
+        }
 
-            let emptyIdx = 15;
-            let previousIdx = -1;
-            for (let i = 0; i < 180; i++) {
-                const neighbors = getNeighbors(emptyIdx).filter(idx => idx !== previousIdx);
-                const randomNeighbor = neighbors[Math.floor(Math.random() * neighbors.length)];
-                [board[emptyIdx], board[randomNeighbor]] = [board[randomNeighbor], board[emptyIdx]];
-                previousIdx = emptyIdx;
-                emptyIdx = randomNeighbor;
+        function renderTiles(mergedSet = new Set(), spawned = null) {
+            boardGrid.querySelectorAll('.tile').forEach(el => el.remove());
+
+            const size = boardGrid.clientWidth;
+            if (!size) return;
+            const tileSize = (size - GAP * (SIZE - 1)) / SIZE;
+
+            for (let r = 0; r < SIZE; r++) {
+                for (let c = 0; c < SIZE; c++) {
+                    const val = grid[r][c];
+                    if (!val) continue;
+
+                    const tile = document.createElement('div');
+                    tile.className = `tile v-${val <= 2048 ? val : 2048}`;
+                    tile.textContent = val;
+                    tile.style.width = `${tileSize}px`;
+                    tile.style.height = `${tileSize}px`;
+                    tile.style.transform = `translate3d(${c * (tileSize + GAP)}px, ${r * (tileSize + GAP)}px, 0)`;
+
+                    if (mergedSet.has(`${r},${c}`)) {
+                        tile.classList.add('pop');
+                    } else if (spawned && spawned.r === r && spawned.c === c) {
+                        tile.classList.add('spawn');
+                    }
+
+                    boardGrid.appendChild(tile);
+                }
+            }
+        }
+
+        function slideAndMergeLine(line) {
+            const filtered = line.filter(v => v !== 0);
+            const merged = [];
+            const mergedIndices = [];
+            let gained = 0;
+
+            for (let i = 0; i < filtered.length; i++) {
+                if (i + 1 < filtered.length && filtered[i] === filtered[i + 1]) {
+                    const sum = filtered[i] * 2;
+                    mergedIndices.push(merged.length);
+                    merged.push(sum);
+                    gained += sum;
+                    if (sum >= 2048) won2048 = true;
+                    i++;
+                } else {
+                    merged.push(filtered[i]);
+                }
             }
 
-            buildTiles();
-            positionTiles();
+            while (merged.length < SIZE) merged.push(0);
+            const changed = merged.some((v, idx) => v !== line[idx]);
+            return { row: merged, changed, gained, mergedIndices };
         }
 
-        function getNeighbors(index) {
-            const neighbors = [];
-            const row = Math.floor(index / 4);
-            const col = index % 4;
+        function move(direction) {
+            if (overlay.classList.contains('active')) return;
 
-            if (row > 0) neighbors.push(index - 4);
-            if (row < 3) neighbors.push(index + 4);
-            if (col > 0) neighbors.push(index - 1);
-            if (col < 3) neighbors.push(index + 1);
+            let moved = false;
+            let totalGained = 0;
+            const mergedCoords = new Set();
 
-            return neighbors;
-        }
+            for (let i = 0; i < SIZE; i++) {
+                let line = [];
+                if (direction === 'left') line = [...grid[i]];
+                if (direction === 'right') line = [...grid[i]].reverse();
+                if (direction === 'up') line = [grid[0][i], grid[1][i], grid[2][i], grid[3][i]];
+                if (direction === 'down') line = [grid[3][i], grid[2][i], grid[1][i], grid[0][i]];
 
-        function startTimer() {
-            if (isPlaying) return;
-            isPlaying = true;
-            timerInterval = setInterval(() => {
-                seconds++;
-                const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
-                const secs = String(seconds % 60).padStart(2, '0');
-                timerElement.textContent = `${mins}:${secs}`;
-            }, 1000);
-        }
+                const res = slideAndMergeLine(line);
+                if (res.changed) moved = true;
+                totalGained += res.gained;
 
-        function buildTiles() {
-            boardInner.innerHTML = '';
-            tileElements.clear();
+                const out = direction === 'right' || direction === 'down' ? [...res.row].reverse() : res.row;
 
-            for (let value = 1; value <= 15; value++) {
-                const tile = document.createElement('div');
-                tile.className = 'tile';
-                tile.textContent = value;
-                tile.addEventListener('click', () => {
-                    const currentIndex = board.indexOf(value);
-                    handleTileClick(currentIndex);
+                res.mergedIndices.forEach(mIdx => {
+                    const actualIdx = direction === 'right' || direction === 'down' ? (SIZE - 1 - mIdx) : mIdx;
+                    if (direction === 'left' || direction === 'right') mergedCoords.add(`${i},${actualIdx}`);
+                    if (direction === 'up' || direction === 'down') mergedCoords.add(`${actualIdx},${i}`);
                 });
-                boardInner.appendChild(tile);
-                tileElements.set(value, tile);
+
+                for (let j = 0; j < SIZE; j++) {
+                    if (direction === 'left' || direction === 'right') grid[i][j] = out[j];
+                    if (direction === 'up') grid[j][i] = out[j];
+                    if (direction === 'down') grid[SIZE - 1 - j][i] = out[j];
+                }
+            }
+
+            if (!moved) return;
+
+            score += totalGained;
+            scoreEl.textContent = score;
+            if (score > best) {
+                best = score;
+                bestEl.textContent = best;
+                localStorage.setItem(BEST_KEY, String(best));
+            }
+
+            beep(totalGained > 0 ? 680 : 420, 0.055, totalGained > 0 ? 0.05 : 0.03);
+            const spawned = spawnTile();
+            renderTiles(mergedCoords, spawned);
+
+            if (won2048) {
+                showEnd('2048 Yaratildi', 'Tabriklaymiz!', `Siz 2048 katakchasiga yetdingiz. Ball: ${score}`);
+            } else if (!hasMovesLeft()) {
+                showEnd('O‘yin tugadi', 'Yurish qolmadi', `Yakuniy ballingiz: ${score}. Yana bir bor urinib ko‘ring!`);
             }
         }
 
-        function positionTiles() {
-            const boardSize = boardInner.clientWidth;
-            if (!boardSize) return;
-
-            const tileSize = (boardSize - GAP * 3) / 4;
-            const emptyIndex = board.indexOf(0);
-            const movableIndices = getNeighbors(emptyIndex);
-
-            board.forEach((value, index) => {
-                if (value === 0) return;
-                const tile = tileElements.get(value);
-                if (!tile) return;
-
-                const row = Math.floor(index / 4);
-                const col = index % 4;
-                const x = col * (tileSize + GAP);
-                const y = row * (tileSize + GAP);
-
-                tile.style.width = `${tileSize}px`;
-                tile.style.height = `${tileSize}px`;
-                tile.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-
-                tile.classList.toggle('correct', value === index + 1);
-                tile.classList.toggle('movable', movableIndices.includes(index));
-            });
+        function hasMovesLeft() {
+            for (let r = 0; r < SIZE; r++) {
+                for (let c = 0; c < SIZE; c++) {
+                    if (grid[r][c] === 0) return true;
+                    if (c + 1 < SIZE && grid[r][c] === grid[r][c + 1]) return true;
+                    if (r + 1 < SIZE && grid[r][c] === grid[r + 1][c]) return true;
+                }
+            }
+            return false;
         }
 
-        function handleTileClick(index) {
-            const emptyIndex = board.indexOf(0);
-            const validMoves = getNeighbors(emptyIndex);
-
-            if (validMoves.includes(index)) {
-                startTimer();
-                [board[emptyIndex], board[index]] = [board[index], board[emptyIndex]];
-                moves++;
-                movesElement.textContent = moves;
-                playTone(460 + (board[emptyIndex] * 18), 0.055, 'sine', 0.045);
-                positionTiles();
-                checkWin();
-            }
+        function showEnd(badge, title, desc) {
+            overlayBadge.textContent = badge;
+            overlayTitle.textContent = title;
+            overlayDesc.textContent = desc;
+            setTimeout(() => overlay.classList.add('active'), 180);
         }
 
         document.addEventListener('keydown', (e) => {
-            if (winModal.classList.contains('active')) return;
-            const emptyIndex = board.indexOf(0);
-            const row = Math.floor(emptyIndex / 4);
-            const col = emptyIndex % 4;
-            let targetIndex = -1;
-
-            if (e.key === 'ArrowUp' && row < 3) targetIndex = emptyIndex + 4;
-            if (e.key === 'ArrowDown' && row > 0) targetIndex = emptyIndex - 4;
-            if (e.key === 'ArrowLeft' && col < 3) targetIndex = emptyIndex + 1;
-            if (e.key === 'ArrowRight' && col > 0) targetIndex = emptyIndex - 1;
-
-            if (targetIndex !== -1) {
+            const map = {
+                ArrowLeft: 'left',
+                ArrowRight: 'right',
+                ArrowUp: 'up',
+                ArrowDown: 'down'
+            };
+            if (map[e.key]) {
                 e.preventDefault();
-                handleTileClick(targetIndex);
+                move(map[e.key]);
             }
         });
 
-        function checkWin() {
-            for (let i = 0; i < 15; i++) {
-                if (board[i] !== i + 1) return;
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        boardFrame.addEventListener('touchstart', (e) => {
+            const t = e.touches[0];
+            touchStartX = t.clientX;
+            touchStartY = t.clientY;
+        }, { passive: true });
+
+        boardFrame.addEventListener('touchend', (e) => {
+            const t = e.changedTouches[0];
+            const dx = t.clientX - touchStartX;
+            const dy = t.clientY - touchStartY;
+            if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+
+            if (Math.abs(dx) > Math.abs(dy)) {
+                move(dx > 0 ? 'right' : 'left');
+            } else {
+                move(dy > 0 ? 'down' : 'up');
             }
-            clearInterval(timerInterval);
-            playWinSound();
+        }, { passive: true });
 
-            const prevBest = localStorage.getItem(BEST_KEY);
-            let isNewRecord = false;
-            if (!prevBest || moves < Number(prevBest)) {
-                localStorage.setItem(BEST_KEY, String(moves));
-                isNewRecord = true;
-                updateBestDisplay();
-            }
+        window.addEventListener('resize', () => {
+            buildBackgroundCells();
+            renderTiles();
+        });
 
-            winStats.innerHTML = `
-                Sarflangan vaqt: <b>${timerElement.textContent}</b><br>
-                Jami qadamlar: <b>${moves} ta</b>
-                ${isNewRecord ? '<br><span style="color: var(--cyan-neon); font-weight: 700;">★ Yangi rekord!</span>' : ''}
-            `;
-
-            setTimeout(() => {
-                winModal.classList.add('active');
-            }, 260);
-        }
-
-        window.addEventListener('resize', positionTiles);
-        initGame();
+        newGame();
     </script>
 </body>
 </html>
