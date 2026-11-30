@@ -3,865 +3,506 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>RECON | Puzzle, Shashka & X-0</title>
+<title>RECON Puzzle</title>
 <style>
 :root {
-  --ink: #f8fafc;
+  --bg-dark: #060914;
+  --panel: rgba(15, 23, 42, 0.78);
+  --border: rgba(255, 255, 255, 0.16);
+  --text: #f8fafc;
   --muted: #94a3b8;
-  --sky: #38bdf8;
-  --mint: #10b981;
-  --coral: #fb923c;
-  --glass-line: rgba(255, 255, 255, 0.22);
+  --accent: #38bdf8;
+  --accent-2: #2563eb;
+  --ok: #10b981;
 }
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 html, body {
-  min-height: 100vh;
+  min-height: 100%;
   width: 100%;
 }
 body {
-  background:
-    radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.28), transparent 45%),
-    radial-gradient(circle at 82% 22%, rgba(251, 146, 60, 0.22), transparent 45%),
-    radial-gradient(circle at 75% 85%, rgba(16, 185, 129, 0.22), transparent 48%),
-    linear-gradient(150deg, #060913 0%, #0b1120 52%, #090d1a 100%);
-  color: var(--ink);
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.24), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.22), transparent 45%),
+    radial-gradient(circle at 75% 88%, rgba(16, 185, 129, 0.18), transparent 48%),
+    var(--bg-dark);
   overflow-x: hidden;
   position: relative;
 }
-.soft-blob {
+.glow-orb {
   position: fixed;
   border-radius: 50%;
-  filter: blur(55px);
+  filter: blur(60px);
   pointer-events: none;
   z-index: 0;
-  animation: gentleFloat 9s ease-in-out infinite alternate;
 }
-.blob-1 {
-  width: 280px;
-  height: 280px;
-  background: rgba(56, 189, 248, 0.24);
-  top: 4%;
-  left: 6%;
-}
-.blob-2 {
+.orb-a {
   width: 260px;
   height: 260px;
-  background: rgba(251, 146, 60, 0.2);
+  top: 6%;
+  left: 8%;
+  background: rgba(56, 189, 248, 0.22);
+}
+.orb-b {
+  width: 280px;
+  height: 280px;
   bottom: 6%;
   right: 8%;
-  animation-delay: -4.5s;
+  background: rgba(37, 99, 235, 0.22);
 }
-@keyframes gentleFloat {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(18px, -22px) scale(1.07); }
-}
-.glass-card {
+.card {
   position: relative;
   z-index: 2;
   width: 100%;
   max-width: 420px;
-  background: rgba(15, 23, 42, 0.78);
-  backdrop-filter: blur(32px) saturate(165%);
-  -webkit-backdrop-filter: blur(32px) saturate(165%);
-  border-radius: 32px;
+  background: var(--panel);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1.5px solid var(--border);
+  border-radius: 30px;
   padding: 20px;
-  border: 1.5px solid var(--glass-line);
-  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
-.header {
+.top-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 10px;
+  margin-bottom: 14px;
 }
-.title {
-  font-size: 1.35rem;
+.brand-title {
+  font-size: 1.4rem;
   font-weight: 850;
   letter-spacing: -0.4px;
   color: #ffffff;
-  line-height: 1.1;
 }
-.subtitle {
-  font-size: 0.72rem;
-  font-weight: 600;
+.brand-sub {
+  font-size: 0.78rem;
   color: var(--muted);
   margin-top: 2px;
 }
-.nav-pills {
-  display: flex;
-  gap: 6px;
+.badge-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 750;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
 }
-.glass-btn {
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.08);
-  color: #f8fafc;
-  border-radius: 14px;
-  padding: 9px 12px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-}
-.glass-btn:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.32);
-  transform: translateY(-1px);
-}
-.glass-btn:active { transform: scale(0.95); }
-.glass-btn.primary {
-  background: linear-gradient(135deg, #0ea5e9, #2563eb);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.28);
-  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
-}
-.glass-btn.active-tab {
-  background: rgba(56, 189, 248, 0.22);
-  border-color: var(--sky);
-  color: var(--sky);
-}
-.status-strip {
+.stats-box {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 16px;
-  padding: 9px 12px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   margin-bottom: 12px;
+  font-size: 0.84rem;
 }
-.turn-pill {
-  display: inline-flex;
+.stats-left {
+  display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.82rem;
-  font-weight: 750;
-  color: #f8fafc;
+  font-weight: 700;
 }
-.pulse-dot {
+.dot {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--sky);
-  flex-shrink: 0;
-  animation: softPulse 1.6s ease-in-out infinite;
+  background: var(--ok);
+  box-shadow: 0 0 10px var(--ok);
 }
-.pulse-dot.ai { background: var(--coral); }
-.pulse-dot.mint { background: var(--mint); }
-@keyframes softPulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.35); opacity: 0.65; }
-}
-.mini-scores {
+.stats-right {
   display: flex;
-  gap: 10px;
-  font-size: 0.78rem;
-  font-weight: 700;
+  gap: 12px;
   color: var(--muted);
-  flex-shrink: 0;
+  font-weight: 700;
 }
-.mini-scores b { color: #ffffff; }
-.screen { display: none; }
-.screen.active { display: block; }
-
-.pz-toolbar {
+.stats-right b {
+  color: #ffffff;
+}
+.toolbar {
   display: flex;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
-.pz-toolbar .glass-btn {
-  flex: 1;
-  padding: 8px 10px;
-  font-size: 0.78rem;
-}
-
-.puzzle-board {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  display: grid;
-  gap: 8px;
-  padding: 10px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1.5px solid rgba(255, 255, 255, 0.16);
-}
-.puzzle-tile {
-  position: relative;
-  border-radius: 16px;
-  background: linear-gradient(145deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98));
-  border: 1.5px solid rgba(56, 189, 248, 0.4);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  display: flex;
+.btn {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+  border-radius: 15px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  font-weight: 750;
+  cursor: pointer;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.9rem;
-  font-weight: 850;
-  color: #f8fafc;
-  cursor: pointer;
-  overflow: hidden;
-  transition: transform 0.16s ease, border-color 0.2s ease;
+  gap: 6px;
+  transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
 }
-.puzzle-tile.sz4 { font-size: 1.45rem; border-radius: 13px; }
-.puzzle-tile.movable { border-color: rgba(56, 189, 248, 0.85); }
-.puzzle-tile.movable:hover { transform: translateY(-2px); }
-.puzzle-tile:active { transform: scale(0.94); }
-.puzzle-tile.correct {
-  border-color: rgba(16, 185, 129, 0.85);
-  color: #34d399;
+.toolbar .btn {
+  flex: 1;
+  padding: 9px 8px;
+  font-size: 0.8rem;
 }
-.puzzle-tile.has-img .tile-badge {
-  position: absolute;
-  top: 5px;
-  left: 6px;
-  font-size: 0.68rem;
-  font-weight: 800;
-  background: rgba(15, 23, 42, 0.75);
-  color: #fff;
-  padding: 2px 6px;
-  border-radius: 7px;
+.btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
 }
-.puzzle-tile.empty {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1.5px dashed rgba(148, 163, 184, 0.28);
-  box-shadow: none;
-  cursor: default;
+.btn:active {
+  transform: scale(0.95);
 }
-
-.checkers-wrap {
+.btn.active {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn.primary {
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 0.95rem;
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(14, 165, 233, 0.32);
+}
+.board-frame {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: 22px;
-  overflow: hidden;
-  border: 1.5px solid rgba(255, 255, 255, 0.2);
-  background: #0f172a;
+  padding: 10px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.45);
 }
-.checkers-grid {
+.board-grid {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  grid-template-rows: repeat(8, 1fr);
 }
-.sq {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-.sq.light { background: rgba(226, 232, 240, 0.88); }
-.sq.dark { background: rgba(30, 58, 138, 0.62); }
-.sq.highlight-move::after {
-  content: "";
-  width: 34%;
-  height: 34%;
-  border-radius: 50%;
-  background: #38bdf8;
-}
-.sq.highlight-capture::after {
-  content: "";
-  width: 74%;
-  height: 74%;
-  border-radius: 50%;
-  border: 2.5px solid var(--coral);
-  background: rgba(251, 146, 60, 0.25);
-}
-.pieces-layer { position: absolute; inset: 0; pointer-events: none; }
-.piece-token {
+.tile {
   position: absolute;
   top: 0;
   left: 0;
-  border-radius: 50%;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98));
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.25s ease, opacity 0.25s ease;
-}
-.piece-disc {
-  width: 78%;
-  height: 78%;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.piece-token.user .piece-disc {
-  background: radial-gradient(circle at 30% 28%, #e0f2fe 0%, #38bdf8 48%, #0284c7 100%);
-  border: 2px solid #ffffff;
-}
-.piece-token.ai .piece-disc {
-  background: radial-gradient(circle at 30% 28%, #ffedd5 0%, #fb923c 48%, #ea580c 100%);
-  border: 2px solid #ffffff;
-}
-.piece-token.selected .piece-disc {
-  transform: scale(1.12);
-  box-shadow: 0 0 0 3px #ffffff;
-}
-.piece-token.king .piece-disc::after { content: "👑"; font-size: 0.92rem; }
-.piece-token.captured .piece-disc { transform: scale(0.15); opacity: 0; }
-
-.ttt-board {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(3, 1fr);
-  gap: 10px;
-  padding: 12px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1.5px solid rgba(255, 255, 255, 0.16);
-}
-.ttt-cell {
-  border-radius: 18px;
-  background: rgba(30, 41, 59, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.5rem;
+  font-size: 2rem;
   font-weight: 850;
+  color: #ffffff;
   cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
 }
-.ttt-cell.x-mark { color: var(--sky); }
-.ttt-cell.o-mark { color: var(--coral); }
-.ttt-cell.win-cell { background: rgba(16, 185, 129, 0.25); border-color: var(--mint); }
-
-.result-banner {
-  margin-top: 10px;
+.tile.sz4 {
+  font-size: 1.45rem;
+  border-radius: 13px;
+}
+.tile.can-move {
+  border-color: rgba(56, 189, 248, 0.85);
+}
+.tile.can-move:hover {
+  box-shadow: 0 10px 22px rgba(14, 165, 233, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.tile:active {
+  filter: brightness(1.08);
+}
+.tile.in-place {
+  border-color: rgba(16, 185, 129, 0.78);
+  color: #34d399;
+}
+.tile.img-tile .num-tag {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 7px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.message-box {
+  min-height: 22px;
+  margin: 12px 0;
   text-align: center;
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   font-weight: 750;
-  color: var(--sky);
-  min-height: 20px;
+  color: #34d399;
 }
-.bottom-actions {
-  margin-top: 10px;
+.actions-row {
   display: flex;
-  gap: 10px;
+  gap: 8px;
 }
-.bottom-actions .glass-btn { flex: 1; }
 </style>
 </head>
 <body>
-<div class="soft-blob blob-1"></div>
-<div class="soft-blob blob-2"></div>
+<div class="glow-orb orb-a"></div>
+<div class="glow-orb orb-b"></div>
 
-<div class="glass-card">
-  <div class="header">
+<main class="card">
+  <div class="top-bar">
     <div>
-      <div class="title" id="headerTitle">RECON Puzzle</div>
-      <div class="subtitle" id="headerSub">Boshqotirma • Raqamli & Rasmli</div>
+      <h1 class="brand-title">RECON Puzzle</h1>
+      <p class="brand-sub">Surma boshqotirma • Raqam va rasm</p>
     </div>
-    <div class="nav-pills">
-      <button class="glass-btn active-tab" id="tabPuzzle">Puzzle</button>
-      <button class="glass-btn" id="tabCheckers">Shashka</button>
-      <button class="glass-btn" id="tabTtt">X / 0</button>
+    <span class="badge-pill" id="modeBadge">3 × 3</span>
+  </div>
+
+  <div class="stats-box">
+    <div class="stats-left">
+      <span class="dot"></span>
+      <span id="statusText">Tartib bo‘yicha yig‘ing</span>
+    </div>
+    <div class="stats-right">
+      <span>Yurish: <b id="movesCount">0</b></span>
+      <span>Vaqt: <b id="timeCount">00:00</b></span>
     </div>
   </div>
 
-  <div class="screen active" id="puzzleScreen">
-    <div class="status-strip">
-      <div class="turn-pill">
-        <span class="pulse-dot mint"></span>
-        <span id="pzStatus">Tartib bo‘yicha yig‘ing</span>
-      </div>
-      <div class="mini-scores">
-        <span>Yurish: <b id="pzMoves">0</b></span>
-        <span>Vaqt: <b id="pzTime">00:00</b></span>
-      </div>
-    </div>
-
-    <div class="pz-toolbar">
-      <button class="glass-btn active-tab" id="sz3Btn">3 × 3</button>
-      <button class="glass-btn" id="sz4Btn">4 × 4</button>
-      <button class="glass-btn" id="imgPickBtn">🖼 Rasm yuklash</button>
-      <input type="file" id="imgInput" accept="image/*" hidden>
-    </div>
-
-    <div class="puzzle-board" id="puzzleBoard"></div>
-    <div class="result-banner" id="pzBanner"></div>
-    <div class="bottom-actions">
-      <button class="glass-btn" id="pzClearImgBtn" style="display:none">Raqamli rejim</button>
-      <button class="glass-btn primary" id="pzShuffleBtn">Aralashtirish</button>
-    </div>
+  <div class="toolbar">
+    <button type="button" class="btn active" id="btn3x3">3 × 3</button>
+    <button type="button" class="btn" id="btn4x4">4 × 4</button>
+    <button type="button" class="btn" id="btnPickImg">🖼 Rasm</button>
+    <input type="file" id="fileInput" accept="image/*" hidden>
   </div>
 
-  <div class="screen" id="checkersScreen">
-    <div class="status-strip">
-      <div class="turn-pill">
-        <span class="pulse-dot" id="ckDot"></span>
-        <span id="ckStatus">Sizning navbatingiz (Ko‘k)</span>
-      </div>
-      <div class="mini-scores">
-        <span>Siz: <b id="ckUserCount">12</b></span>
-        <span>AI: <b id="ckAiCount">12</b></span>
-      </div>
-    </div>
-    <div class="checkers-wrap">
-      <div class="checkers-grid" id="checkersGrid"></div>
-      <div class="pieces-layer" id="piecesLayer"></div>
-    </div>
-    <div class="result-banner" id="ckBanner"></div>
-    <div class="bottom-actions">
-      <button class="glass-btn primary" id="ckRestartBtn">Yangi partiya</button>
-    </div>
+  <div class="board-frame">
+    <div class="board-grid" id="boardGrid"></div>
   </div>
 
-  <div class="screen" id="tttScreen">
-    <div class="status-strip">
-      <div class="turn-pill">
-        <span class="pulse-dot" id="tttDot"></span>
-        <span id="tttStatus">Sizning navbatingiz (X)</span>
-      </div>
-      <div class="mini-scores">
-        <span>Siz (X): <b id="tttUserWins">0</b></span>
-        <span>AI (0): <b id="tttAiWins">0</b></span>
-      </div>
-    </div>
-    <div class="ttt-board" id="tttBoard"></div>
-    <div class="result-banner" id="tttBanner"></div>
-    <div class="bottom-actions">
-      <button class="glass-btn primary" id="tttRestartBtn">Qayta o‘ynash</button>
-    </div>
+  <div class="message-box" id="messageBox"></div>
+
+  <div class="actions-row">
+    <button type="button" class="btn" id="btnResetImg" style="display:none;max-width:140px">Raqamga qayt</button>
+    <button type="button" class="btn primary" id="btnShuffle">Aralashtirish</button>
   </div>
-</div>
+</main>
 
 <script>
-const headerTitle = document.getElementById('headerTitle');
-const headerSub = document.getElementById('headerSub');
-const tabPuzzle = document.getElementById('tabPuzzle');
-const tabCheckers = document.getElementById('tabCheckers');
-const tabTtt = document.getElementById('tabTtt');
-const puzzleScreen = document.getElementById('puzzleScreen');
-const checkersScreen = document.getElementById('checkersScreen');
-const tttScreen = document.getElementById('tttScreen');
+const boardGrid = document.getElementById('boardGrid');
+const modeBadge = document.getElementById('modeBadge');
+const statusText = document.getElementById('statusText');
+const movesCount = document.getElementById('movesCount');
+const timeCount = document.getElementById('timeCount');
+const messageBox = document.getElementById('messageBox');
+const btn3x3 = document.getElementById('btn3x3');
+const btn4x4 = document.getElementById('btn4x4');
+const btnPickImg = document.getElementById('btnPickImg');
+const fileInput = document.getElementById('fileInput');
+const btnResetImg = document.getElementById('btnResetImg');
+const btnShuffle = document.getElementById('btnShuffle');
 
-function switchTab(mode) {
-  puzzleScreen.classList.toggle('active', mode === 'puzzle');
-  checkersScreen.classList.toggle('active', mode === 'checkers');
-  tttScreen.classList.toggle('active', mode === 'ttt');
-  tabPuzzle.classList.toggle('active-tab', mode === 'puzzle');
-  tabCheckers.classList.toggle('active-tab', mode === 'checkers');
-  tabTtt.classList.toggle('active-tab', mode === 'ttt');
+let size = 3;
+let board = [];
+let moves = 0;
+let seconds = 0;
+let timerId = null;
+let solved = false;
+let photoUrl = null;
+const tileEls = new Map();
 
-  if (mode === 'puzzle') {
-    headerTitle.textContent = 'RECON Puzzle';
-    headerSub.textContent = 'Boshqotirma • Raqamli & Rasmli';
-  } else if (mode === 'checkers') {
-    headerTitle.textContent = 'RECON Shashka';
-    headerSub.textContent = 'Siz (Ko‘k) vs AI (To‘q sariq)';
-    requestAnimationFrame(syncPiecePositions);
-  } else {
-    headerTitle.textContent = 'RECON X & 0';
-    headerSub.textContent = 'Siz (X) vs AI (0)';
-  }
+function fmtTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${m}:${s}`;
 }
 
-tabPuzzle.addEventListener('click', () => switchTab('puzzle'));
-tabCheckers.addEventListener('click', () => switchTab('checkers'));
-tabTtt.addEventListener('click', () => switchTab('ttt'));
-
-// PUZZLE
-const puzzleBoardEl = document.getElementById('puzzleBoard');
-const pzStatus = document.getElementById('pzStatus');
-const pzMovesEl = document.getElementById('pzMoves');
-const pzTimeEl = document.getElementById('pzTime');
-const pzBanner = document.getElementById('pzBanner');
-const pzShuffleBtn = document.getElementById('pzShuffleBtn');
-const sz3Btn = document.getElementById('sz3Btn');
-const sz4Btn = document.getElementById('sz4Btn');
-const imgPickBtn = document.getElementById('imgPickBtn');
-const imgInput = document.getElementById('imgInput');
-const pzClearImgBtn = document.getElementById('pzClearImgBtn');
-
-let pzSize = 3, pzTiles = [], pzMoves = 0, pzSeconds = 0, pzTimer = null, pzSolved = false, pzImgUrl = null;
-
-function formatTime(sec) {
-  return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
-}
-
-function startPuzzleTimer() {
-  clearInterval(pzTimer);
-  pzTimer = setInterval(() => {
-    if (!pzSolved) {
-      pzSeconds++;
-      pzTimeEl.textContent = formatTime(pzSeconds);
+function startTimer() {
+  clearInterval(timerId);
+  timerId = setInterval(() => {
+    if (!solved) {
+      seconds += 1;
+      timeCount.textContent = fmtTime(seconds);
     }
   }, 1000);
 }
 
-function isAdjacent(a, b, size) {
-  return Math.abs(Math.floor(a / size) - Math.floor(b / size)) + Math.abs((a % size) - (b % size)) === 1;
+function canSwap(idxA, idxB, n) {
+  const rA = Math.floor(idxA / n), cA = idxA % n;
+  const rB = Math.floor(idxB / n), cB = idxB % n;
+  return Math.abs(rA - rB) + Math.abs(cA - cB) === 1;
 }
 
-function generateShuffledBoard(size) {
-  const total = size * size;
-  const goal = Array.from({ length: total }, (_, i) => (i === total - 1 ? 0 : i + 1));
-  let state = [...goal], emptyIdx = total - 1, prevEmpty = -1;
-  const steps = size === 3 ? 90 : 180;
-  for (let s = 0; s < steps; s++) {
+function makeShuffled(n) {
+  const total = n * n;
+  const target = Array.from({ length: total }, (_, i) => (i === total - 1 ? 0 : i + 1));
+  let arr = [...target];
+  let emptyPos = total - 1;
+  let prevPos = -1;
+  const steps = n === 3 ? 80 : 160;
+
+  for (let i = 0; i < steps; i++) {
     const neighbors = [];
-    for (let i = 0; i < total; i++) if (i !== prevEmpty && isAdjacent(i, emptyIdx, size)) neighbors.push(i);
-    const pickIdx = neighbors[Math.floor(Math.random() * neighbors.length)];
-    [state[emptyIdx], state[pickIdx]] = [state[pickIdx], state[emptyIdx]];
-    prevEmpty = emptyIdx;
-    emptyIdx = pickIdx;
-  }
-  return state.every((v, i) => v === goal[i]) ? generateShuffledBoard(size) : state;
-}
-
-function initPuzzle() {
-  pzTiles = generateShuffledBoard(pzSize);
-  pzMoves = 0;
-  pzSeconds = 0;
-  pzSolved = false;
-  pzMovesEl.textContent = '0';
-  pzTimeEl.textContent = '00:00';
-  pzBanner.textContent = '';
-  pzStatus.textContent = `1 dan ${pzSize * pzSize - 1} gacha tartiblang`;
-  startPuzzleTimer();
-  renderPuzzle();
-}
-
-function renderPuzzle() {
-  const emptyIdx = pzTiles.indexOf(0);
-  puzzleBoardEl.style.gridTemplateColumns = `repeat(${pzSize}, 1fr)`;
-  puzzleBoardEl.style.gridTemplateRows = `repeat(${pzSize}, 1fr)`;
-  puzzleBoardEl.innerHTML = '';
-
-  pzTiles.forEach((val, idx) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'puzzle-tile';
-    if (pzSize === 4) btn.classList.add('sz4');
-    if (val === 0) {
-      btn.classList.add('empty');
-    } else {
-      if (val === idx + 1) btn.classList.add('correct');
-      if (pzImgUrl) {
-        btn.classList.add('has-img');
-        const orig = val - 1, r = Math.floor(orig / pzSize), c = orig % pzSize;
-        btn.style.backgroundImage = `url(${pzImgUrl})`;
-        btn.style.backgroundSize = `${pzSize * 100}% ${pzSize * 100}%`;
-        btn.style.backgroundPosition = `${(c / (pzSize - 1)) * 100}% ${(r / (pzSize - 1)) * 100}%`;
-        const badge = document.createElement('span');
-        badge.className = 'tile-badge';
-        badge.textContent = val;
-        btn.appendChild(badge);
-      } else {
-        btn.textContent = val;
-      }
-      if (!pzSolved && isAdjacent(idx, emptyIdx, pzSize)) {
-        btn.classList.add('movable');
-        btn.addEventListener('click', () => {
-          [pzTiles[emptyIdx], pzTiles[idx]] = [pzTiles[idx], pzTiles[emptyIdx]];
-          pzMoves++;
-          pzMovesEl.textContent = pzMoves;
-          renderPuzzle();
-          const total = pzSize * pzSize;
-          if (pzTiles.every((v, i) => (i === total - 1 ? v === 0 : v === i + 1))) {
-            pzSolved = true;
-            clearInterval(pzTimer);
-            pzStatus.textContent = 'Boshqotirma yechildi!';
-            pzBanner.textContent = `🎉 ${pzMoves} yurish va ${formatTime(pzSeconds)} da yig‘ildi!`;
-          }
-        });
+    for (let pos = 0; pos < total; pos++) {
+      if (pos !== prevPos && canSwap(pos, emptyPos, n)) {
+        neighbors.push(pos);
       }
     }
-    puzzleBoardEl.appendChild(btn);
+    const nextPos = neighbors[Math.floor(Math.random() * neighbors.length)];
+    [arr[emptyPos], arr[nextPos]] = [arr[nextPos], arr[emptyPos]];
+    prevPos = emptyPos;
+    emptyPos = nextPos;
+  }
+
+  if (arr.every((v, i) => v === target[i])) {
+    return makeShuffled(n);
+  }
+  return arr;
+}
+
+function rebuildTileNodes() {
+  boardGrid.innerHTML = '';
+  tileEls.clear();
+  const total = size * size;
+
+  for (let val = 1; val < total; val++) {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'tile';
+    el.addEventListener('click', () => {
+      const currentIdx = board.indexOf(val);
+      const emptyIdx = board.indexOf(0);
+      if (!solved && currentIdx !== -1 && canSwap(currentIdx, emptyIdx, size)) {
+        [board[emptyIdx], board[currentIdx]] = [board[currentIdx], board[emptyIdx]];
+        moves += 1;
+        movesCount.textContent = moves;
+        layoutTiles();
+
+        const isDone = board.every((v, i) => (i === total - 1 ? v === 0 : v === i + 1));
+        if (isDone) {
+          solved = true;
+          clearInterval(timerId);
+          statusText.textContent = 'Tabriklaymiz, yig‘ildi!';
+          messageBox.textContent = `🎉 ${moves} yurish va ${fmtTime(seconds)} ichida yechildi!`;
+        }
+      }
+    });
+    boardGrid.appendChild(el);
+    tileEls.set(val, el);
+  }
+}
+
+function layoutTiles() {
+  const gridW = boardGrid.clientWidth;
+  if (!gridW) return;
+
+  const gap = size === 3 ? 10 : 8;
+  const tileW = (gridW - gap * (size - 1)) / size;
+  const emptyIdx = board.indexOf(0);
+
+  board.forEach((val, pos) => {
+    if (val === 0) return;
+    const el = tileEls.get(val);
+    if (!el) return;
+
+    const r = Math.floor(pos / size);
+    const c = pos % size;
+    const x = c * (tileW + gap);
+    const y = r * (tileW + gap);
+
+    el.style.width = `${tileW}px`;
+    el.style.height = `${tileW}px`;
+    el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    el.classList.toggle('sz4', size === 4);
+    el.classList.toggle('in-place', val === pos + 1);
+    el.classList.toggle('can-move', !solved && canSwap(pos, emptyIdx, size));
+
+    if (photoUrl) {
+      el.classList.add('img-tile');
+      const orig = val - 1;
+      const origR = Math.floor(orig / size);
+      const origC = orig % size;
+      el.style.backgroundImage = `url("${photoUrl}")`;
+      el.style.backgroundSize = `${size * 100}% ${size * 100}%`;
+      el.style.backgroundPosition = `${(origC / (size - 1)) * 100}% ${(origR / (size - 1)) * 100}%`;
+      el.innerHTML = `<span class="num-tag">${val}</span>`;
+    } else {
+      el.classList.remove('img-tile');
+      el.style.backgroundImage = '';
+      el.style.backgroundSize = '';
+      el.style.backgroundPosition = '';
+      el.textContent = val;
+    }
   });
 }
 
-sz3Btn.addEventListener('click', () => { pzSize = 3; sz3Btn.classList.add('active-tab'); sz4Btn.classList.remove('active-tab'); initPuzzle(); });
-sz4Btn.addEventListener('click', () => { pzSize = 4; sz4Btn.classList.add('active-tab'); sz3Btn.classList.remove('active-tab'); initPuzzle(); });
-imgPickBtn.addEventListener('click', () => imgInput.click());
-imgInput.addEventListener('change', (e) => {
+function startGame() {
+  board = makeShuffled(size);
+  moves = 0;
+  seconds = 0;
+  solved = false;
+  movesCount.textContent = '0';
+  timeCount.textContent = '00:00';
+  messageBox.textContent = '';
+  statusText.textContent = 'Tartib bo‘yicha yig‘ing';
+  modeBadge.textContent = `${size} × ${size}`;
+  rebuildTileNodes();
+  startTimer();
+  requestAnimationFrame(layoutTiles);
+}
+
+btn3x3.addEventListener('click', () => {
+  size = 3;
+  btn3x3.classList.add('active');
+  btn4x4.classList.remove('active');
+  startGame();
+});
+
+btn4x4.addEventListener('click', () => {
+  size = 4;
+  btn4x4.classList.add('active');
+  btn3x3.classList.remove('active');
+  startGame();
+});
+
+btnPickImg.addEventListener('click', () => fileInput.click());
+
+fileInput.addEventListener('change', (e) => {
   const file = e.target.files && e.target.files[0];
   if (!file) return;
-  if (pzImgUrl) URL.revokeObjectURL(pzImgUrl);
-  pzImgUrl = URL.createObjectURL(file);
-  pzClearImgBtn.style.display = 'inline-flex';
-  initPuzzle();
+  if (photoUrl) URL.revokeObjectURL(photoUrl);
+  photoUrl = URL.createObjectURL(file);
+  btnResetImg.style.display = 'inline-flex';
+  startGame();
 });
-pzClearImgBtn.addEventListener('click', () => {
-  if (pzImgUrl) URL.revokeObjectURL(pzImgUrl);
-  pzImgUrl = null;
-  imgInput.value = '';
-  pzClearImgBtn.style.display = 'none';
-  initPuzzle();
+
+btnResetImg.addEventListener('click', () => {
+  if (photoUrl) URL.revokeObjectURL(photoUrl);
+  photoUrl = null;
+  fileInput.value = '';
+  btnResetImg.style.display = 'none';
+  startGame();
 });
-pzShuffleBtn.addEventListener('click', initPuzzle);
 
-// SHASHKA
-const checkersGridEl = document.getElementById('checkersGrid');
-const piecesLayerEl = document.getElementById('piecesLayer');
-const ckDot = document.getElementById('ckDot');
-const ckStatus = document.getElementById('ckStatus');
-const ckUserCountEl = document.getElementById('ckUserCount');
-const ckAiCountEl = document.getElementById('ckAiCount');
-const ckBanner = document.getElementById('ckBanner');
-const ckRestartBtn = document.getElementById('ckRestartBtn');
+btnShuffle.addEventListener('click', startGame);
+window.addEventListener('resize', layoutTiles);
 
-let ckBoard = [], ckTurn = 'user', selectedPiece = null, ckGameOver = false, aiTimer = null, nextPieceId = 1, pieceRegistry = new Map();
-const isUser = v => v === 1 || v === 2;
-const isAi = v => v === -1 || v === -2;
-const isKing = v => Math.abs(v) === 2;
-const getValAt = (b, r, c) => (b[r][c] ? b[r][c].val : 0);
-
-function buildStaticSquares() {
-  checkersGridEl.innerHTML = '';
-  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-    const sq = document.createElement('div');
-    sq.className = `sq ${(r + c) % 2 === 0 ? 'light' : 'dark'}`;
-    sq.addEventListener('click', () => handleCheckersSquareClick(r, c));
-    checkersGridEl.appendChild(sq);
-  }
-}
-
-function initCheckers() {
-  clearTimeout(aiTimer);
-  buildStaticSquares();
-  piecesLayerEl.innerHTML = '';
-  pieceRegistry.clear();
-  nextPieceId = 1;
-  ckBoard = Array.from({ length: 8 }, () => Array(8).fill(0));
-  ckTurn = 'user'; selectedPiece = null; ckGameOver = false; ckBanner.textContent = '';
-
-  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-    if ((r + c) % 2 === 1) {
-      if (r < 3) { const id = nextPieceId++; ckBoard[r][c] = { id, val: -1 }; pieceRegistry.set(id, { id, r, c, val: -1, captured: false }); }
-      else if (r > 4) { const id = nextPieceId++; ckBoard[r][c] = { id, val: 1 }; pieceRegistry.set(id, { id, r, c, val: 1, captured: false }); }
-    }
-  }
-  renderCheckers();
-  updateCheckersStatus();
-}
-
-function getValidMovesForPiece(board, r, c) {
-  const val = getValAt(board, r, c);
-  if (!val) return { stepMoves: [], captureMoves: [] };
-  const playerIsUser = isUser(val), king = isKing(val), stepMoves = [], captureMoves = [];
-  const forwardDirs = playerIsUser ? [[-1, -1], [-1, 1]] : [[1, -1], [1, 1]];
-  const allDirs = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
-
-  for (const [dr, dc] of (king ? allDirs : forwardDirs)) {
-    const nr = r + dr, nc = c + dc;
-    if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && getValAt(board, nr, nc) === 0) stepMoves.push({ toR: nr, toC: nc, capR: null, capC: null, isCapture: false });
-  }
-  for (const [dr, dc] of allDirs) {
-    const midR = r + dr, midC = c + dc, jumpR = r + dr * 2, jumpC = c + dc * 2;
-    if (midR >= 0 && midR < 8 && midC >= 0 && midC < 8 && jumpR >= 0 && jumpR < 8 && jumpC >= 0 && jumpC < 8) {
-      const midVal = getValAt(board, midR, midC);
-      if ((playerIsUser ? isAi(midVal) : isUser(midVal)) && getValAt(board, jumpR, jumpC) === 0) {
-        captureMoves.push({ toR: jumpR, toC: jumpC, capR: midR, capC: midC, isCapture: true });
-      }
-    }
-  }
-  return { stepMoves, captureMoves };
-}
-
-function getAllPlayerMoves(board, side) {
-  const allCaptures = [], allSteps = [];
-  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-    const v = getValAt(board, r, c);
-    if ((side === 'user' && isUser(v)) || (side === 'ai' && isAi(v))) {
-      const { stepMoves, captureMoves } = getValidMovesForPiece(board, r, c);
-      captureMoves.forEach(m => allCaptures.push({ fromR: r, fromC: c, ...m }));
-      stepMoves.forEach(m => allSteps.push({ fromR: r, fromC: c, ...m }));
-    }
-  }
-  return allCaptures.length > 0 ? allCaptures : allSteps;
-}
-
-function applyMoveToBoard(board, move) {
-  const next = board.map(row => row.map(cell => (cell ? { ...cell } : 0)));
-  const moving = next[move.fromR][move.fromC];
-  next[move.fromR][move.fromC] = 0;
-  if (move.isCapture && move.capR !== null) {
-    const capCell = next[move.capR][move.capC];
-    if (capCell && pieceRegistry.has(capCell.id)) pieceRegistry.get(capCell.id).captured = true;
-    next[move.capR][move.capC] = 0;
-  }
-  if (moving) {
-    if (moving.val === 1 && move.toR === 0) moving.val = 2;
-    if (moving.val === -1 && move.toR === 7) moving.val = -2;
-    const rec = pieceRegistry.get(moving.id);
-    if (rec) { rec.r = move.toR; rec.c = move.toC; rec.val = moving.val; }
-  }
-  next[move.toR][move.toC] = moving;
-  return next;
-}
-
-function syncPiecePositions() {
-  const boardSize = piecesLayerEl.clientWidth;
-  if (!boardSize) return;
-  const sqSize = boardSize / 8;
-  pieceRegistry.forEach((rec) => {
-    let el = piecesLayerEl.querySelector(`[data-pid="${rec.id}"]`);
-    if (!el) {
-      el = document.createElement('div');
-      el.className = 'piece-token';
-      el.dataset.pid = rec.id;
-      const disc = document.createElement('div');
-      disc.className = 'piece-disc';
-      el.appendChild(disc);
-      piecesLayerEl.appendChild(el);
-    }
-    el.style.width = `${sqSize}px`;
-    el.style.height = `${sqSize}px`;
-    el.style.transform = `translate3d(${rec.c * sqSize}px, ${rec.r * sqSize}px, 0)`;
-    el.classList.toggle('user', isUser(rec.val));
-    el.classList.toggle('ai', isAi(rec.val));
-    el.classList.toggle('king', isKing(rec.val));
-    el.classList.toggle('captured', Boolean(rec.captured));
-    el.classList.toggle('selected', Boolean(selectedPiece && selectedPiece.r === rec.r && selectedPiece.c === rec.c && !rec.captured));
-  });
-  piecesLayerEl.querySelectorAll('.piece-token.captured').forEach(el => setTimeout(() => { if (el.classList.contains('captured')) el.remove(); }, 300));
-}
-
-function renderCheckers() {
-  const legalMoves = ckTurn === 'user' && !ckGameOver ? getAllPlayerMoves(ckBoard, 'user') : [];
-  const selectedMoves = selectedPiece ? legalMoves.filter(m => m.fromR === selectedPiece.r && m.fromC === selectedPiece.c) : [];
-  let userCnt = 0, aiCnt = 0;
-  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-    const val = getValAt(ckBoard, r, c);
-    if (isUser(val)) userCnt++;
-    if (isAi(val)) aiCnt++;
-    const sq = checkersGridEl.children[r * 8 + c];
-    sq.classList.remove('highlight-move', 'highlight-capture');
-    const tm = selectedMoves.find(m => m.toR === r && m.toC === c);
-    if (tm) sq.classList.add(tm.isCapture ? 'highlight-capture' : 'highlight-move');
-  }
-  syncPiecePositions();
-  ckUserCountEl.textContent = userCnt;
-  ckAiCountEl.textContent = aiCnt;
-  checkCheckersEnd(userCnt, aiCnt);
-}
-
-function handleCheckersSquareClick(r, c) {
-  if (ckGameOver || ckTurn !== 'user') return;
-  const legalMoves = getAllPlayerMoves(ckBoard, 'user');
-  if (!legalMoves.length) return;
-  if (selectedPiece) {
-    const chosenMove = legalMoves.find(m => m.fromR === selectedPiece.r && m.fromC === selectedPiece.c && m.toR === r && m.toC === c);
-    if (chosenMove) {
-      ckBoard = applyMoveToBoard(ckBoard, chosenMove);
-      selectedPiece = null;
-      if (chosenMove.isCapture && getValidMovesForPiece(ckBoard, chosenMove.toR, chosenMove.toC).captureMoves.length > 0) {
-        selectedPiece = { r: chosenMove.toR, c: chosenMove.toC };
-        renderCheckers();
-        ckBanner.textContent = 'Ketma-ket urish mumkin!';
-        return;
-      }
-      ckBanner.textContent = '';
-      ckTurn = 'ai';
-      renderCheckers();
-      updateCheckersStatus();
-      if (!ckGameOver) aiTimer = setTimeout(runAiCheckersTurn, 420);
-      return;
-    }
-  }
-  if (isUser(getValAt(ckBoard, r, c)) && legalMoves.some(m => m.fromR === r && m.fromC === c)) {
-    selectedPiece = { r, c };
-    renderCheckers();
-  } else {
-    selectedPiece = null;
-    renderCheckers();
-  }
-}
-
-function runAiCheckersTurn() {
-  if (ckGameOver || ckTurn !== 'ai') return;
-  const moves = getAllPlayerMoves(ckBoard, 'ai');
-  if (!moves.length) { ckGameOver = true; ckBanner.textContent = '🎉 Siz g‘alaba qozondingiz!'; return; }
-  let bestMove = moves[0], bestScore = -Infinity;
-  for (const m of moves) {
-    let sc = Math.random() * 1.5 + (m.isCapture ? 12 : 0) + (m.toR === 7 && getValAt(ckBoard, m.fromR, m.fromC) === -1 ? 8 : 0);
-    if (sc > bestScore) { bestScore = sc; bestMove = m; }
-  }
-  ckBoard = applyMoveToBoard(ckBoard, bestMove);
-  ckTurn = 'user';
-  renderCheckers();
-  updateCheckersStatus();
-}
-
-function checkCheckersEnd(userCnt, aiCnt) {
-  if (ckGameOver) return;
-  if (aiCnt === 0) { ckGameOver = true; ckBanner.textContent = '🎉 Siz g‘alaba qozondingiz!'; }
-  else if (userCnt === 0) { ckGameOver = true; ckBanner.textContent = 'AI g‘alaba qozondi!'; }
-  else if (!getAllPlayerMoves(ckBoard, ckTurn).length) {
-    ckGameOver = true;
-    ckBanner.textContent = ckTurn === 'ai' ? '🎉 Siz yutdingiz!' : 'Yurish qolmadi.';
-  }
-}
-
-function updateCheckersStatus() {
-  if (ckGameOver) { ckStatus.textContent = 'Partiya yakunlandi'; return; }
-  ckDot.classList.toggle('ai', ckTurn === 'ai');
-  ckStatus.textContent = ckTurn === 'user' ? 'Sizning navbatingiz (Ko‘k)' : 'AI o‘ylamoqda...';
-}
-ckRestartBtn.addEventListener('click', initCheckers);
-
-// X VA 0
-const tttBoardEl = document.getElementById('tttBoard');
-const tttDot = document.getElementById('tttDot');
-const tttStatus = document.getElementById('tttStatus');
-const tttUserWinsEl = document.getElementById('tttUserWins');
-const tttAiWinsEl = document.getElementById('tttAiWins');
-const tttBanner = document.getElementById('tttBanner');
-const tttRestartBtn = document.getElementById('tttRestartBtn');
-
-let tttBoard = Array(9).fill(null), tttTurn = 'X', tttOver = false, tttUserWins = 0, tttAiWins = 0;
-const WIN_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-
-function checkTttWinner(b) {
-  for (const line of WIN_LINES) {
-    const [a, c1, c2] = line;
-    if (b[a] && b[a] === b[c1] && b[a] === b[c2]) return { winner: b[a], line };
-  }
-  return b.every(Boolean) ? { winner: 'draw', line: [] } : null;
-}
-
-function initTtt() {
-  tttBoard = Array(9).fill(null); tttTurn = 'X'; tttOver = false; tttBanner.textContent = '';
-  tttDot.classList.remove('ai'); tttStatus.textContent = 'Sizning navbatingiz (X)';
-  renderTtt();
-}
-
-function renderTtt(winLine = []) {
-  tttBoardEl.innerHTML = '';
-  tttBoard.forEach((mark, idx) => {
-    const cell = document.createElement('button');
-    cell.type = 'button';
-    cell.className = 'ttt-cell';
-    if (mark) { cell.classList.add(mark === 'X' ? 'x-mark' : 'o-mark'); cell.textContent = mark; }
-    if (winLine.includes(idx)) cell.classList.add('win-cell');
-    cell.addEventListener('click', () => handleTttClick(idx));
-    tttBoardEl.appendChild(cell);
-  });
-}
-
-function handleTttClick(idx) {
-  if (tttOver || tttTurn !== 'X' || tttBoard[idx]) return;
-  tttBoard[idx] = 'X';
-  const out = checkTttWinner(tttBoard);
-  if (out) { finishTtt(out); return; }
-  tttTurn = 'O
+startGame();
+</script>
+</body>
+</html>
