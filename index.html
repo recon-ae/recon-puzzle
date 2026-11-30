@@ -1,1064 +1,1061 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>RECON | Soft Glass Shashka & X-0</title>
-    <style>
-        :root {
-            --ink: #1e293b;
-            --muted: #64748b;
-            --sky: #3b82f6;
-            --mint: #10b981;
-            --coral: #f97316;
-            --rose: #ec4899;
-            --glass-line: rgba(255, 255, 255, 0.92);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RECON | Soft Glass Shashka, Puzzle & X-0</title>
+<style>
+:root {
+  --ink: #1e293b;
+  --muted: #64748b;
+  --sky: #3b82f6;
+  --mint: #10b981;
+  --coral: #f97316;
+  --rose: #ec4899;
+  --glass-line: rgba(255, 255, 255, 0.92);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+html, body {
+  min-height: 100vh;
+  width: 100%;
+}
+body {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(125, 211, 252, 0.45), transparent 48%),
+    radial-gradient(circle at 85% 20%, rgba(253, 186, 116, 0.35), transparent 46%),
+    radial-gradient(circle at 75% 88%, rgba(167, 243, 208, 0.45), transparent 50%),
+    linear-gradient(150deg, #f8fbff 0%, #fffaf5 52%, #eef7ff 100%);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-x: hidden;
+  position: relative;
+}
+.soft-blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(48px);
+  pointer-events: none;
+  z-index: 0;
+  animation: gentleFloat 9s ease-in-out infinite alternate;
+}
+.blob-1 {
+  width: 280px;
+  height: 280px;
+  background: rgba(147, 197, 253, 0.42);
+  top: 4%;
+  left: 6%;
+}
+.blob-2 {
+  width: 260px;
+  height: 260px;
+  background: rgba(254, 215, 170, 0.45);
+  bottom: 6%;
+  right: 8%;
+  animation-delay: -4.5s;
+}
+@keyframes gentleFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(18px, -22px) scale(1.07); }
+}
+.glass-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(34px) saturate(175%);
+  -webkit-backdrop-filter: blur(34px) saturate(175%);
+  border-radius: 32px;
+  padding: 20px;
+  border: 1.5px solid var(--glass-line);
+  box-shadow: 0 22px 50px rgba(30, 41, 59, 0.09), 0 6px 16px rgba(59, 130, 246, 0.08), inset 0 1.5px 1px rgba(255, 255, 255, 1);
+  animation: cardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.title {
+  font-size: 1.38rem;
+  font-weight: 850;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.subtitle {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.glass-btn {
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink);
+  border-radius: 15px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.05), inset 0 1px 0 #ffffff;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, box-shadow 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.glass-btn:hover {
+  background: #ffffff;
+  box-shadow: 0 8px 18px rgba(59, 130, 246, 0.14);
+  transform: translateY(-2px);
+}
+.glass-btn:active {
+  transform: scale(0.95);
+}
+.glass-btn.primary {
+  background: linear-gradient(135deg, #3b82f6, #0ea5e9);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 18px rgba(59, 130, 246, 0.25);
+}
+.glass-btn.mode-switch {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--sky);
+}
+.status-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+}
+.turn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 750;
+  color: var(--ink);
+}
+.pulse-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--sky);
+  flex-shrink: 0;
+  animation: softPulse 1.6s ease-in-out infinite;
+}
+.pulse-dot.ai { background: var(--coral); }
+.pulse-dot.mint { background: var(--mint); }
+@keyframes softPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.65; }
+}
+.mini-scores {
+  display: flex;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.mini-scores b { color: var(--ink); }
+.screen { display: none; }
+.screen.active {
+  display: block;
+  animation: screenSlide 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes screenSlide {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
+/* SHASHKA DOSKASI */
+.checkers-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 26px rgba(30, 41, 59, 0.08);
+  background: rgba(255, 255, 255, 0.8);
+}
+.checkers-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+}
+.sq {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.sq.light { background: rgba(255, 255, 255, 0.92); }
+.sq.dark { background: rgba(219, 234, 254, 0.72); }
+.sq.highlight-move::after {
+  content: "";
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.65);
+  animation: hintPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sq.highlight-capture::after {
+  content: "";
+  width: 74%;
+  height: 74%;
+  border-radius: 50%;
+  border: 2.5px solid var(--coral);
+  background: rgba(249, 115, 22, 0.16);
+  animation: hintPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes hintPop {
+  from { transform: scale(0.3); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.pieces-layer { position: absolute; inset: 0; pointer-events: none; }
+.piece-token {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  will-change: transform;
+}
+.piece-disc {
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+.piece-disc::before {
+  content: "";
+  position: absolute;
+  top: 10%;
+  left: 16%;
+  width: 68%;
+  height: 36%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.piece-token.user .piece-disc {
+  background: radial-gradient(circle at 30% 28%, #ffffff 0%, #93c5fd 48%, #3b82f6 100%);
+  border: 2px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 6px 14px rgba(59, 130, 246, 0.28);
+}
+.piece-token.ai .piece-disc {
+  background: radial-gradient(circle at 30% 28%, #ffffff 0%, #fed7aa 48%, #fb923c 100%);
+  border: 2px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 6px 14px rgba(249, 115, 22, 0.26);
+}
+.piece-token.selected .piece-disc {
+  transform: scale(1.14) translateY(-2px);
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px rgba(59, 130, 246, 0.45), 0 10px 18px rgba(59, 130, 246, 0.32);
+}
+.piece-token.king .piece-disc::after {
+  content: "👑";
+  font-size: 0.92rem;
+  line-height: 1;
+  animation: crownPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.piece-token.captured .piece-disc { transform: scale(0.15); opacity: 0; }
+@keyframes crownPop {
+  from { transform: scale(0.2) rotate(-20deg); }
+  to { transform: scale(1) rotate(0deg); }
+}
 
-        html, body {
-            min-height: 100vh;
-            width: 100%;
-        }
+/* PUZZLE (SURMA BOSHQOTIRMA) DOSKASI */
+.puzzle-board {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 12px;
+  padding: 14px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 26px rgba(30, 41, 59, 0.07);
+}
+.puzzle-tile {
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(224, 242, 254, 0.85));
+  border: 1.5px solid rgba(255, 255, 255, 1);
+  box-shadow: 0 7px 16px rgba(59, 130, 246, 0.12), inset 0 1.5px 0 #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 850;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, box-shadow 0.2s ease;
+}
+.puzzle-tile.movable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2);
+}
+.puzzle-tile:active { transform: scale(0.94); }
+.puzzle-tile.correct {
+  border-color: rgba(16, 185, 129, 0.65);
+  color: #047857;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(209, 250, 229, 0.85));
+}
+.puzzle-tile.empty {
+  background: rgba(241, 245, 249, 0.35);
+  border: 1.5px dashed rgba(148, 163, 184, 0.45);
+  box-shadow: none;
+  cursor: default;
+}
 
-        body {
-            background:
-                radial-gradient(circle at 15% 15%, rgba(125, 211, 252, 0.45), transparent 48%),
-                radial-gradient(circle at 85% 20%, rgba(253, 186, 116, 0.35), transparent 46%),
-                radial-gradient(circle at 75% 88%, rgba(167, 243, 208, 0.45), transparent 50%),
-                linear-gradient(150deg, #f8fbff 0%, #fffaf5 52%, #eef7ff 100%);
-            color: var(--ink);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        /* Mayin suzuvchi shisha doiralar */
-        .soft-blob {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(48px);
-            pointer-events: none;
-            z-index: 0;
-            animation: gentleFloat 9s ease-in-out infinite alternate;
-        }
-
-        .blob-1 {
-            width: 280px;
-            height: 280px;
-            background: rgba(147, 197, 253, 0.42);
-            top: 4%;
-            left: 6%;
-        }
-
-        .blob-2 {
-            width: 260px;
-            height: 260px;
-            background: rgba(254, 215, 170, 0.45);
-            bottom: 6%;
-            right: 8%;
-            animation-delay: -4.5s;
-        }
-
-        @keyframes gentleFloat {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(18px, -22px) scale(1.07); }
-        }
-
-        /* Asosiy Liquid Glass oyna */
-        .glass-card {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            max-width: 420px;
-            background: rgba(255, 255, 255, 0.72);
-            backdrop-filter: blur(34px) saturate(175%);
-            -webkit-backdrop-filter: blur(34px) saturate(175%);
-            border-radius: 32px;
-            padding: 20px;
-            border: 1.5px solid var(--glass-line);
-            box-shadow:
-                0 22px 50px rgba(30, 41, 59, 0.09),
-                0 6px 16px rgba(59, 130, 246, 0.08),
-                inset 0 1.5px 1px rgba(255, 255, 255, 1);
-            animation: cardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        @keyframes cardEnter {
-            from { opacity: 0; transform: translateY(16px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        .header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-
-        .title {
-            font-size: 1.38rem;
-            font-weight: 850;
-            letter-spacing: -0.4px;
-            color: var(--ink);
-            line-height: 1.1;
-        }
-
-        .subtitle {
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: var(--muted);
-            margin-top: 2px;
-        }
-
-        .glass-btn {
-            border: 1px solid rgba(255, 255, 255, 0.95);
-            background: rgba(255, 255, 255, 0.85);
-            color: var(--ink);
-            border-radius: 15px;
-            padding: 10px 14px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow:
-                0 4px 12px rgba(30, 41, 59, 0.05),
-                inset 0 1px 0 #ffffff;
-            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, box-shadow 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .glass-btn:hover {
-            background: #ffffff;
-            box-shadow: 0 8px 18px rgba(59, 130, 246, 0.14);
-            transform: translateY(-2px);
-        }
-
-        .glass-btn:active {
-            transform: scale(0.95);
-        }
-
-        .glass-btn.primary {
-            background: linear-gradient(135deg, #3b82f6, #0ea5e9);
-            color: #ffffff;
-            border-color: rgba(255, 255, 255, 0.7);
-            box-shadow: 0 8px 18px rgba(59, 130, 246, 0.25);
-        }
-
-        .glass-btn.mode-switch {
-            background: rgba(255, 255, 255, 0.9);
-            color: var(--sky);
-        }
-
-        .status-strip {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.72);
-            border: 1px solid rgba(255, 255, 255, 0.95);
-            border-radius: 16px;
-            padding: 9px 12px;
-            margin-bottom: 12px;
-        }
-
-        .turn-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.82rem;
-            font-weight: 750;
-            color: var(--ink);
-        }
-
-        .pulse-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: var(--sky);
-            flex-shrink: 0;
-            animation: softPulse 1.6s ease-in-out infinite;
-        }
-
-        .pulse-dot.ai {
-            background: var(--coral);
-        }
-
-        @keyframes softPulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.35); opacity: 0.65; }
-        }
-
-        .mini-scores {
-            display: flex;
-            gap: 10px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--muted);
-            flex-shrink: 0;
-        }
-
-        .mini-scores b {
-            color: var(--ink);
-        }
-
-        .screen {
-            display: none;
-        }
-
-        .screen.active {
-            display: block;
-            animation: screenSlide 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        @keyframes screenSlide {
-            from { opacity: 0; transform: translateY(10px) scale(0.99); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        /* SHASHKA DOSKASI */
-        .checkers-wrap {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            border-radius: 22px;
-            overflow: hidden;
-            border: 1.5px solid rgba(255, 255, 255, 0.96);
-            box-shadow: 0 12px 26px rgba(30, 41, 59, 0.08);
-            background: rgba(255, 255, 255, 0.8);
-        }
-
-        .checkers-grid {
-            width: 100%;
-            height: 100%;
-            display: grid;
-            grid-template-columns: repeat(8, 1fr);
-            grid-template-rows: repeat(8, 1fr);
-        }
-
-        .sq {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-        }
-
-        .sq.light {
-            background: rgba(255, 255, 255, 0.92);
-        }
-
-        .sq.dark {
-            background: rgba(219, 234, 254, 0.72);
-        }
-
-        .sq.highlight-move::after {
-            content: "";
-            width: 34%;
-            height: 34%;
-            border-radius: 50%;
-            background: rgba(59, 130, 246, 0.65);
-            animation: hintPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .sq.highlight-capture::after {
-            content: "";
-            width: 74%;
-            height: 74%;
-            border-radius: 50%;
-            border: 2.5px solid var(--coral);
-            background: rgba(249, 115, 22, 0.16);
-            animation: hintPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        @keyframes hintPop {
-            from { transform: scale(0.3); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        /* Suzuvchi donalar qatlami */
-        .pieces-layer {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-        }
-
-        .piece-token {
-            position: absolute;
-            top: 0;
-            left: 0;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-            will-change: transform;
-        }
-
-        .piece-disc {
-            width: 78%;
-            height: 78%;
-            border-radius: 50%;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
-        }
-
-        .piece-disc::before {
-            content: "";
-            position: absolute;
-            top: 10%;
-            left: 16%;
-            width: 68%;
-            height: 36%;
-            border-radius: 50%;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
-            pointer-events: none;
-        }
-
-        /* Sizning donangiz: mayin osmon-ko'k shisha */
-        .piece-token.user .piece-disc {
-            background: radial-gradient(circle at 30% 28%, #ffffff 0%, #93c5fd 48%, #3b82f6 100%);
-            border: 2px solid rgba(255, 255, 255, 0.96);
-            box-shadow: 0 6px 14px rgba(59, 130, 246, 0.28);
-        }
-
-        /* AI donasi: mayin shaftoli-marjon shisha */
-        .piece-token.ai .piece-disc {
-            background: radial-gradient(circle at 30% 28%, #ffffff 0%, #fed7aa 48%, #fb923c 100%);
-            border: 2px solid rgba(255, 255, 255, 0.96);
-            box-shadow: 0 6px 14px rgba(249, 115, 22, 0.26);
-        }
-
-        .piece-token.selected .piece-disc {
-            transform: scale(1.14) translateY(-2px);
-            box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px rgba(59, 130, 246, 0.45), 0 10px 18px rgba(59, 130, 246, 0.32);
-        }
-
-        .piece-token.king .piece-disc::after {
-            content: "👑";
-            font-size: 0.92rem;
-            line-height: 1;
-            animation: crownPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .piece-token.captured .piece-disc {
-            transform: scale(0.15);
-            opacity: 0;
-        }
-
-        @keyframes crownPop {
-            from { transform: scale(0.2) rotate(-20deg); }
-            to { transform: scale(1) rotate(0deg); }
-        }
-
-        /* X VA 0 DOSKASI */
-        .ttt-board {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            grid-template-rows: repeat(3, 1fr);
-            gap: 12px;
-            padding: 14px;
-            border-radius: 22px;
-            background: rgba(255, 255, 255, 0.65);
-            border: 1.5px solid rgba(255, 255, 255, 0.96);
-        }
-
-        .ttt-cell {
-            border-radius: 18px;
-            background: rgba(255, 255, 255, 0.9);
-            border: 1px solid rgba(255, 255, 255, 1);
-            box-shadow: 0 6px 14px rgba(30, 41, 59, 0.05);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.5rem;
-            font-weight: 850;
-            cursor: pointer;
-            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
-        }
-
-        .ttt-cell:hover:not(.taken) {
-            background: #ffffff;
-            transform: translateY(-2px);
-        }
-
-        .ttt-cell:active:not(.taken) {
-            transform: scale(0.94);
-        }
-
-        .ttt-cell span {
-            display: inline-block;
-            animation: markSpring 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        @keyframes markSpring {
-            0% { transform: scale(0.25) rotate(-12deg); opacity: 0; }
-            100% { transform: scale(1) rotate(0deg); opacity: 1; }
-        }
-
-        .ttt-cell.x-mark {
-            color: var(--sky);
-        }
-
-        .ttt-cell.o-mark {
-            color: var(--coral);
-        }
-
-        .ttt-cell.win-cell {
-            background: rgba(16, 185, 129, 0.22);
-            border-color: var(--mint);
-            animation: winBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        @keyframes winBounce {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.07); }
-            100% { transform: scale(1); }
-        }
-
-        .result-banner {
-            margin-top: 10px;
-            text-align: center;
-            font-size: 0.86rem;
-            font-weight: 750;
-            color: var(--sky);
-            min-height: 20px;
-            transition: opacity 0.2s ease;
-        }
-
-        .bottom-actions {
-            margin-top: 10px;
-            display: flex;
-            gap: 10px;
-        }
-
-        .bottom-actions .glass-btn {
-            flex: 1;
-        }
-    </style>
+/* X VA 0 DOSKASI */
+.ttt-board {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 12px;
+  padding: 14px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+}
+.ttt-cell {
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 1);
+  box-shadow: 0 6px 14px rgba(30, 41, 59, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 850;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+}
+.ttt-cell:hover:not(.taken) {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+.ttt-cell:active:not(.taken) { transform: scale(0.94); }
+.ttt-cell span {
+  display: inline-block;
+  animation: markSpring 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes markSpring {
+  0% { transform: scale(0.25) rotate(-12deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.ttt-cell.x-mark { color: var(--sky); }
+.ttt-cell.o-mark { color: var(--coral); }
+.ttt-cell.win-cell {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: var(--mint);
+  animation: winBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes winBounce {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+.result-banner {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 750;
+  color: var(--sky);
+  min-height: 20px;
+  transition: opacity 0.2s ease;
+}
+.bottom-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+.bottom-actions .glass-btn { flex: 1; }
+</style>
 </head>
 <body>
+<div class="soft-blob blob-1"></div>
+<div class="soft-blob blob-2"></div>
 
-    <div class="soft-blob blob-1"></div>
-    <div class="soft-blob blob-2"></div>
-
-    <div class="glass-card">
-        <div class="header">
-            <div>
-                <div class="title" id="headerTitle">RECON Shashka</div>
-                <div class="subtitle" id="headerSub">Soft Glass • Sizga qarshi</div>
-            </div>
-            <button class="glass-btn mode-switch" id="toTttBtn">X / 0 ↗</button>
-        </div>
-
-        <!-- SHASHKA EKRANI -->
-        <div class="screen active" id="checkersScreen">
-            <div class="status-strip">
-                <div class="turn-pill">
-                    <span class="pulse-dot" id="ckDot"></span>
-                    <span id="ckStatus">Sizning navbatingiz (Ko‘k)</span>
-                </div>
-                <div class="mini-scores">
-                    <span>Siz: <b id="ckUserCount">12</b></span>
-                    <span>AI: <b id="ckAiCount">12</b></span>
-                </div>
-            </div>
-
-            <div class="checkers-wrap">
-                <div class="checkers-grid" id="checkersGrid"></div>
-                <div class="pieces-layer" id="piecesLayer"></div>
-            </div>
-
-            <div class="result-banner" id="ckBanner"></div>
-
-            <div class="bottom-actions">
-                <button class="glass-btn primary" id="ckRestartBtn">Yangi partiya</button>
-            </div>
-        </div>
-
-        <!-- X VA 0 EKRANI -->
-        <div class="screen" id="tttScreen">
-            <div class="status-strip">
-                <div class="turn-pill">
-                    <span class="pulse-dot" id="tttDot"></span>
-                    <span id="tttStatus">Sizning navbatingiz (X)</span>
-                </div>
-                <div class="mini-scores">
-                    <span>Siz (X): <b id="tttUserWins">0</b></span>
-                    <span>AI (0): <b id="tttAiWins">0</b></span>
-                </div>
-            </div>
-
-            <div class="ttt-board" id="tttBoard"></div>
-            <div class="result-banner" id="tttBanner"></div>
-
-            <div class="bottom-actions">
-                <button class="glass-btn" id="backToCheckersBtn">← Orqaga</button>
-                <button class="glass-btn primary" id="tttRestartBtn">Qayta o‘ynash</button>
-            </div>
-        </div>
+<div class="glass-card">
+  <div class="header">
+    <div>
+      <div class="title" id="headerTitle">RECON Shashka</div>
+      <div class="subtitle" id="headerSub">Soft Glass • Sizga qarshi</div>
     </div>
+    <button class="glass-btn mode-switch" id="nextModeBtn">Puzzle ↗</button>
+  </div>
 
-    <script>
-        const headerTitle = document.getElementById('headerTitle');
-        const headerSub = document.getElementById('headerSub');
-        const toTttBtn = document.getElementById('toTttBtn');
-        const backToCheckersBtn = document.getElementById('backToCheckersBtn');
+  <!-- SHASHKA EKRANI -->
+  <div class="screen active" id="checkersScreen">
+    <div class="status-strip">
+      <div class="turn-pill">
+        <span class="pulse-dot" id="ckDot"></span>
+        <span id="ckStatus">Sizning navbatingiz (Ko‘k)</span>
+      </div>
+      <div class="mini-scores">
+        <span>Siz: <b id="ckUserCount">12</b></span>
+        <span>AI: <b id="ckAiCount">12</b></span>
+      </div>
+    </div>
+    <div class="checkers-wrap">
+      <div class="checkers-grid" id="checkersGrid"></div>
+      <div class="pieces-layer" id="piecesLayer"></div>
+    </div>
+    <div class="result-banner" id="ckBanner"></div>
+    <div class="bottom-actions">
+      <button class="glass-btn primary" id="ckRestartBtn">Yangi partiya</button>
+    </div>
+  </div>
 
-        const checkersScreen = document.getElementById('checkersScreen');
-        const tttScreen = document.getElementById('tttScreen');
+  <!-- PUZZLE EKRANI -->
+  <div class="screen" id="puzzleScreen">
+    <div class="status-strip">
+      <div class="turn-pill">
+        <span class="pulse-dot mint"></span>
+        <span id="pzStatus">1 dan 8 gacha tartiblang</span>
+      </div>
+      <div class="mini-scores">
+        <span>Yurish: <b id="pzMoves">0</b></span>
+        <span>Vaqt: <b id="pzTime">00:00</b></span>
+      </div>
+    </div>
+    <div class="puzzle-board" id="puzzleBoard"></div>
+    <div class="result-banner" id="pzBanner"></div>
+    <div class="bottom-actions">
+      <button class="glass-btn" id="pzBackBtn">← Orqaga</button>
+      <button class="glass-btn primary" id="pzShuffleBtn">Aralashtirish</button>
+    </div>
+  </div>
 
-        const checkersGridEl = document.getElementById('checkersGrid');
-        const piecesLayerEl = document.getElementById('piecesLayer');
-        const ckDot = document.getElementById('ckDot');
-        const ckStatus = document.getElementById('ckStatus');
-        const ckUserCountEl = document.getElementById('ckUserCount');
-        const ckAiCountEl = document.getElementById('ckAiCount');
-        const ckBanner = document.getElementById('ckBanner');
-        const ckRestartBtn = document.getElementById('ckRestartBtn');
+  <!-- X VA 0 EKRANI -->
+  <div class="screen" id="tttScreen">
+    <div class="status-strip">
+      <div class="turn-pill">
+        <span class="pulse-dot" id="tttDot"></span>
+        <span id="tttStatus">Sizning navbatingiz (X)</span>
+      </div>
+      <div class="mini-scores">
+        <span>Siz (X): <b id="tttUserWins">0</b></span>
+        <span>AI (0): <b id="tttAiWins">0</b></span>
+      </div>
+    </div>
+    <div class="ttt-board" id="tttBoard"></div>
+    <div class="result-banner" id="tttBanner"></div>
+    <div class="bottom-actions">
+      <button class="glass-btn" id="tttBackBtn">← Orqaga</button>
+      <button class="glass-btn primary" id="tttRestartBtn">Qayta o‘ynash</button>
+    </div>
+  </div>
+</div>
 
-        const tttBoardEl = document.getElementById('tttBoard');
-        const tttDot = document.getElementById('tttDot');
-        const tttStatus = document.getElementById('tttStatus');
-        const tttUserWinsEl = document.getElementById('tttUserWins');
-        const tttAiWinsEl = document.getElementById('tttAiWins');
-        const tttBanner = document.getElementById('tttBanner');
-        const tttRestartBtn = document.getElementById('tttRestartBtn');
+<script>
+const headerTitle = document.getElementById('headerTitle');
+const headerSub = document.getElementById('headerSub');
+const nextModeBtn = document.getElementById('nextModeBtn');
 
-        function showScreen(screenName) {
-            if (screenName === 'ttt') {
-                checkersScreen.classList.remove('active');
-                tttScreen.classList.add('active');
-                toTttBtn.style.display = 'none';
-                headerTitle.textContent = 'RECON X & 0';
-                headerSub.textContent = 'Soft Glass • Siz (X) vs AI (0)';
-            } else {
-                tttScreen.classList.remove('active');
-                checkersScreen.classList.add('active');
-                toTttBtn.style.display = 'inline-flex';
-                headerTitle.textContent = 'RECON Shashka';
-                headerSub.textContent = 'Soft Glass • Sizga qarshi';
-                requestAnimationFrame(syncPiecePositions);
-            }
+const checkersScreen = document.getElementById('checkersScreen');
+const puzzleScreen = document.getElementById('puzzleScreen');
+const tttScreen = document.getElementById('tttScreen');
+
+const checkersGridEl = document.getElementById('checkersGrid');
+const piecesLayerEl = document.getElementById('piecesLayer');
+const ckDot = document.getElementById('ckDot');
+const ckStatus = document.getElementById('ckStatus');
+const ckUserCountEl = document.getElementById('ckUserCount');
+const ckAiCountEl = document.getElementById('ckAiCount');
+const ckBanner = document.getElementById('ckBanner');
+const ckRestartBtn = document.getElementById('ckRestartBtn');
+
+const puzzleBoardEl = document.getElementById('puzzleBoard');
+const pzStatus = document.getElementById('pzStatus');
+const pzMovesEl = document.getElementById('pzMoves');
+const pzTimeEl = document.getElementById('pzTime');
+const pzBanner = document.getElementById('pzBanner');
+const pzBackBtn = document.getElementById('pzBackBtn');
+const pzShuffleBtn = document.getElementById('pzShuffleBtn');
+
+const tttBoardEl = document.getElementById('tttBoard');
+const tttDot = document.getElementById('tttDot');
+const tttStatus = document.getElementById('tttStatus');
+const tttUserWinsEl = document.getElementById('tttUserWins');
+const tttAiWinsEl = document.getElementById('tttAiWins');
+const tttBanner = document.getElementById('tttBanner');
+const tttBackBtn = document.getElementById('tttBackBtn');
+const tttRestartBtn = document.getElementById('tttRestartBtn');
+
+let activeScreen = 'checkers';
+
+function showScreen(screenName) {
+  activeScreen = screenName;
+  checkersScreen.classList.toggle('active', screenName === 'checkers');
+  puzzleScreen.classList.toggle('active', screenName === 'puzzle');
+  tttScreen.classList.toggle('active', screenName === 'ttt');
+
+  if (screenName === 'checkers') {
+    nextModeBtn.style.display = 'inline-flex';
+    nextModeBtn.textContent = 'Puzzle ↗';
+    headerTitle.textContent = 'RECON Shashka';
+    headerSub.textContent = 'Soft Glass • Sizga qarshi';
+    requestAnimationFrame(syncPiecePositions);
+  } else if (screenName === 'puzzle') {
+    nextModeBtn.style.display = 'inline-flex';
+    nextModeBtn.textContent = 'X / 0 ↗';
+    headerTitle.textContent = 'RECON Puzzle';
+    headerSub.textContent = 'Soft Glass • 8-Surma Boshqotirma';
+  } else {
+    nextModeBtn.style.display = 'none';
+    headerTitle.textContent = 'RECON X & 0';
+    headerSub.textContent = 'Soft Glass • Siz (X) vs AI (0)';
+  }
+}
+
+nextModeBtn.addEventListener('click', () => {
+  if (activeScreen === 'checkers') showScreen('puzzle');
+  else if (activeScreen === 'puzzle') showScreen('ttt');
+});
+
+pzBackBtn.addEventListener('click', () => showScreen('checkers'));
+tttBackBtn.addEventListener('click', () => showScreen('puzzle'));
+
+// --- SHASHKA ---
+let ckBoard = [];
+let ckTurn = 'user';
+let selectedPiece = null;
+let ckGameOver = false;
+let aiTimer = null;
+let nextPieceId = 1;
+let pieceRegistry = new Map();
+
+function isUser(val) { return val === 1 || val === 2; }
+function isAi(val) { return val === -1 || val === -2; }
+function isKing(val) { return Math.abs(val) === 2; }
+
+function buildStaticSquares() {
+  checkersGridEl.innerHTML = '';
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const sq = document.createElement('div');
+      sq.className = `sq ${(r + c) % 2 === 0 ? 'light' : 'dark'}`;
+      sq.dataset.r = r;
+      sq.dataset.c = c;
+      sq.addEventListener('click', () => handleCheckersSquareClick(r, c));
+      checkersGridEl.appendChild(sq);
+    }
+  }
+}
+
+function initCheckers() {
+  clearTimeout(aiTimer);
+  buildStaticSquares();
+  piecesLayerEl.innerHTML = '';
+  pieceRegistry.clear();
+  nextPieceId = 1;
+  ckBoard = Array.from({ length: 8 }, () => Array(8).fill(0));
+  ckTurn = 'user';
+  selectedPiece = null;
+  ckGameOver = false;
+  ckBanner.textContent = '';
+
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      if ((r + c) % 2 === 1) {
+        if (r < 3) {
+          const id = nextPieceId++;
+          ckBoard[r][c] = { id, val: -1 };
+          pieceRegistry.set(id, { id, r, c, val: -1, captured: false });
+        } else if (r > 4) {
+          const id = nextPieceId++;
+          ckBoard[r][c] = { id, val: 1 };
+          pieceRegistry.set(id, { id, r, c, val: 1, captured: false });
         }
+      }
+    }
+  }
+  renderCheckers();
+  updateCheckersStatus();
+}
 
-        toTttBtn.addEventListener('click', () => showScreen('ttt'));
-        backToCheckersBtn.addEventListener('click', () => showScreen('checkers'));
+function getValAt(board, r, c) {
+  const cell = board[r][c];
+  return cell ? cell.val : 0;
+}
 
-        // --- SHASHKA (SILLIQ SURILUVCHI DONALAR BILAN) ---
-        let ckBoard = [];
-        let ckTurn = 'user';
-        let selectedPiece = null;
-        let ckGameOver = false;
-        let aiTimer = null;
-        let nextPieceId = 1;
-        // Har bir donaning joriy koordinata va holati: id -> { id, r, c, val, captured }
-        let pieceRegistry = new Map();
+function getValidMovesForPiece(board, r, c) {
+  const val = getValAt(board, r, c);
+  if (!val) return { stepMoves: [], captureMoves: [] };
+  const playerIsUser = isUser(val);
+  const king = isKing(val);
+  const stepMoves = [];
+  const captureMoves = [];
+  const forwardDirs = playerIsUser ? [[-1, -1], [-1, 1]] : [[1, -1], [1, 1]];
+  const allDirs = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
 
-        function isUser(val) { return val === 1 || val === 2; }
-        function isAi(val) { return val === -1 || val === -2; }
-        function isKing(val) { return Math.abs(val) === 2; }
+  for (const [dr, dc] of (king ? allDirs : forwardDirs)) {
+    const nr = r + dr;
+    const nc = c + dc;
+    if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && getValAt(board, nr, nc) === 0) {
+      stepMoves.push({ toR: nr, toC: nc, capR: null, capC: null, isCapture: false });
+    }
+  }
 
-        function buildStaticSquares() {
-            checkersGridEl.innerHTML = '';
-            for (let r = 0; r < 8; r++) {
-                for (let c = 0; c < 8; c++) {
-                    const sq = document.createElement('div');
-                    sq.className = `sq ${(r + c) % 2 === 0 ? 'light' : 'dark'}`;
-                    sq.dataset.r = r;
-                    sq.dataset.c = c;
-                    sq.addEventListener('click', () => handleCheckersSquareClick(r, c));
-                    checkersGridEl.appendChild(sq);
-                }
-            }
+  for (const [dr, dc] of allDirs) {
+    const midR = r + dr;
+    const midC = c + dc;
+    const jumpR = r + dr * 2;
+    const jumpC = c + dc * 2;
+    if (midR >= 0 && midR < 8 && midC >= 0 && midC < 8 && jumpR >= 0 && jumpR < 8 && jumpC >= 0 && jumpC < 8) {
+      const midVal = getValAt(board, midR, midC);
+      const isEnemy = playerIsUser ? isAi(midVal) : isUser(midVal);
+      if (isEnemy && getValAt(board, jumpR, jumpC) === 0) {
+        captureMoves.push({ toR: jumpR, toC: jumpC, capR: midR, capC: midC, isCapture: true });
+      }
+    }
+  }
+
+  return { stepMoves, captureMoves };
+}
+
+function getAllPlayerMoves(board, side) {
+  const allCaptures = [];
+  const allSteps = [];
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const v = getValAt(board, r, c);
+      if ((side === 'user' && isUser(v)) || (side === 'ai' && isAi(v))) {
+        const { stepMoves, captureMoves } = getValidMovesForPiece(board, r, c);
+        captureMoves.forEach(m => allCaptures.push({ fromR: r, fromC: c, ...m }));
+        stepMoves.forEach(m => allSteps.push({ fromR: r, fromC: c, ...m }));
+      }
+    }
+  }
+  return allCaptures.length > 0 ? allCaptures : allSteps;
+}
+
+function applyMoveToBoard(board, move) {
+  const next = board.map(row => row.map(cell => (cell ? { ...cell } : 0)));
+  const moving = next[move.fromR][move.fromC];
+  next[move.fromR][move.fromC] = 0;
+
+  if (move.isCapture && move.capR !== null) {
+    const capCell = next[move.capR][move.capC];
+    if (capCell && pieceRegistry.has(capCell.id)) {
+      pieceRegistry.get(capCell.id).captured = true;
+    }
+    next[move.capR][move.capC] = 0;
+  }
+
+  if (moving) {
+    if (moving.val === 1 && move.toR === 0) moving.val = 2;
+    if (moving.val === -1 && move.toR === 7) moving.val = -2;
+    const rec = pieceRegistry.get(moving.id);
+    if (rec) {
+      rec.r = move.toR;
+      rec.c = move.toC;
+      rec.val = moving.val;
+    }
+  }
+  next[move.toR][move.toC] = moving;
+  return next;
+}
+
+function syncPiecePositions() {
+  const boardSize = piecesLayerEl.clientWidth;
+  if (!boardSize) return;
+  const sqSize = boardSize / 8;
+
+  pieceRegistry.forEach((rec) => {
+    let el = piecesLayerEl.querySelector(`[data-pid="${rec.id}"]`);
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'piece-token';
+      el.dataset.pid = rec.id;
+      const disc = document.createElement('div');
+      disc.className = 'piece-disc';
+      el.appendChild(disc);
+      piecesLayerEl.appendChild(el);
+    }
+    el.style.width = `${sqSize}px`;
+    el.style.height = `${sqSize}px`;
+    el.style.transform = `translate3d(${rec.c * sqSize}px, ${rec.r * sqSize}px, 0)`;
+    el.classList.toggle('user', isUser(rec.val));
+    el.classList.toggle('ai', isAi(rec.val));
+    el.classList.toggle('king', isKing(rec.val));
+    el.classList.toggle('captured', Boolean(rec.captured));
+    const isSel = selectedPiece && selectedPiece.r === rec.r && selectedPiece.c === rec.c && !rec.captured;
+    el.classList.toggle('selected', Boolean(isSel));
+  });
+
+  piecesLayerEl.querySelectorAll('.piece-token.captured').forEach((el) => {
+    setTimeout(() => {
+      if (el.classList.contains('captured')) el.remove();
+    }, 320);
+  });
+}
+
+function renderCheckers() {
+  const legalMoves = ckTurn === 'user' && !ckGameOver ? getAllPlayerMoves(ckBoard, 'user') : [];
+  const selectedMoves = selectedPiece ? legalMoves.filter(m => m.fromR === selectedPiece.r && m.fromC === selectedPiece.c) : [];
+  let userCnt = 0;
+  let aiCnt = 0;
+
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const val = getValAt(ckBoard, r, c);
+      if (isUser(val)) userCnt++;
+      if (isAi(val)) aiCnt++;
+      const sq = checkersGridEl.children[r * 8 + c];
+      sq.classList.remove('highlight-move', 'highlight-capture');
+      const targetMove = selectedMoves.find(m => m.toR === r && m.toC === c);
+      if (targetMove) {
+        sq.classList.add(targetMove.isCapture ? 'highlight-capture' : 'highlight-move');
+      }
+    }
+  }
+
+  syncPiecePositions();
+  ckUserCountEl.textContent = userCnt;
+  ckAiCountEl.textContent = aiCnt;
+  checkCheckersEnd(userCnt, aiCnt);
+}
+
+function handleCheckersSquareClick(r, c) {
+  if (ckGameOver || ckTurn !== 'user') return;
+  const legalMoves = getAllPlayerMoves(ckBoard, 'user');
+  if (!legalMoves.length) return;
+
+  if (selectedPiece) {
+    const chosenMove = legalMoves.find(
+      m => m.fromR === selectedPiece.r && m.fromC === selectedPiece.c && m.toR === r && m.toC === c
+    );
+    if (chosenMove) {
+      const wasCapture = chosenMove.isCapture;
+      ckBoard = applyMoveToBoard(ckBoard, chosenMove);
+      selectedPiece = null;
+      if (wasCapture) {
+        const followUps = getValidMovesForPiece(ckBoard, chosenMove.toR, chosenMove.toC).captureMoves;
+        if (followUps.length > 0) {
+          selectedPiece = { r: chosenMove.toR, c: chosenMove.toC };
+          renderCheckers();
+          ckBanner.textContent = 'Ketma-ket urish mumkin! Yana urib ko‘ring.';
+          return;
         }
+      }
+      ckBanner.textContent = '';
+      ckTurn = 'ai';
+      renderCheckers();
+      updateCheckersStatus();
+      if (!ckGameOver) {
+        aiTimer = setTimeout(runAiCheckersTurn, 460);
+      }
+      return;
+    }
+  }
 
-        function initCheckers() {
-            clearTimeout(aiTimer);
-            buildStaticSquares();
-            piecesLayerEl.innerHTML = '';
-            pieceRegistry.clear();
-            nextPieceId = 1;
+  if (isUser(getValAt(ckBoard, r, c))) {
+    const hasMove = legalMoves.some(m => m.fromR === r && m.fromC === c);
+    if (hasMove) {
+      selectedPiece = { r, c };
+      renderCheckers();
+    } else {
+      ckBanner.textContent = 'Majburiy urish yoki boshqa dona yurishi kerak!';
+    }
+  } else {
+    selectedPiece = null;
+    renderCheckers();
+  }
+}
 
-            ckBoard = Array.from({ length: 8 }, () => Array(8).fill(0));
-            ckTurn = 'user';
-            selectedPiece = null;
-            ckGameOver = false;
-            ckBanner.textContent = '';
+function runAiCheckersTurn() {
+  if (ckGameOver || ckTurn !== 'ai') return;
+  const moves = getAllPlayerMoves(ckBoard, 'ai');
+  if (!moves.length) {
+    ckGameOver = true;
+    ckBanner.textContent = '🎉 Siz g‘alaba qozondingiz!';
+    return;
+  }
 
-            for (let r = 0; r < 8; r++) {
-                for (let c = 0; c < 8; c++) {
-                    if ((r + c) % 2 === 1) {
-                        if (r < 3) {
-                            const id = nextPieceId++;
-                            ckBoard[r][c] = { id, val: -1 };
-                            pieceRegistry.set(id, { id, r, c, val: -1, captured: false });
-                        } else if (r > 4) {
-                            const id = nextPieceId++;
-                            ckBoard[r][c] = { id, val: 1 };
-                            pieceRegistry.set(id, { id, r, c, val: 1, captured: false });
-                        }
-                    }
-                }
-            }
+  let bestMove = moves[0];
+  let bestScore = -Infinity;
+  for (const m of moves) {
+    let sc = Math.random() * 1.5;
+    if (m.isCapture) sc += 12;
+    if (m.toR === 7 && getValAt(ckBoard, m.fromR, m.fromC) === -1) sc += 8;
+    sc += (3.5 - Math.abs(3.5 - m.toC)) * 0.4;
+    if (sc > bestScore) {
+      bestScore = sc;
+      bestMove = m;
+    }
+  }
 
-            renderCheckers();
-            updateCheckersStatus();
-        }
+  ckBoard = applyMoveToBoard(ckBoard, bestMove);
+  let curR = bestMove.toR;
+  let curC = bestMove.toC;
+  if (bestMove.isCapture) {
+    let guard = 0;
+    while (guard++ < 6) {
+      const nextCaps = getValidMovesForPiece(ckBoard, curR, curC).captureMoves;
+      if (!nextCaps.length) break;
+      const chain = nextCaps[0];
+      ckBoard = applyMoveToBoard(ckBoard, { fromR: curR, fromC: curC, ...chain });
+      curR = chain.toR;
+      curC = chain.toC;
+    }
+  }
 
-        function getValAt(board, r, c) {
-            const cell = board[r][c];
-            return cell ? cell.val : 0;
-        }
+  ckTurn = 'user';
+  renderCheckers();
+  updateCheckersStatus();
+}
 
-        function getValidMovesForPiece(board, r, c) {
-            const val = getValAt(board, r, c);
-            if (!val) return { stepMoves: [], captureMoves: [] };
+function checkCheckersEnd(userCnt, aiCnt) {
+  if (ckGameOver) return;
+  if (aiCnt === 0) {
+    ckGameOver = true;
+    ckBanner.textContent = '🎉 Tabriklaymiz! Siz g‘alaba qozondingiz!';
+    return;
+  }
+  if (userCnt === 0) {
+    ckGameOver = true;
+    ckBanner.textContent = 'AI g‘alaba qozondi! Qayta urinib ko‘ring.';
+    return;
+  }
+  const nextMoves = getAllPlayerMoves(ckBoard, ckTurn);
+  if (!nextMoves.length) {
+    ckGameOver = true;
+    ckBanner.textContent = ckTurn === 'ai' ? '🎉 Siz g‘alaba qozondingiz! AI qamalib qoldi.' : 'Sizda yurish qolmadi — AI yutdi.';
+  }
+}
 
-            const playerIsUser = isUser(val);
-            const king = isKing(val);
-            const stepMoves = [];
-            const captureMoves = [];
+function updateCheckersStatus() {
+  if (ckGameOver) {
+    ckStatus.textContent = 'Partiya yakunlandi';
+    return;
+  }
+  if (ckTurn === 'user') {
+    ckDot.classList.remove('ai');
+    ckStatus.textContent = 'Sizning navbatingiz (Ko‘k)';
+  } else {
+    ckDot.classList.add('ai');
+    ckStatus.textContent = 'AI o‘ylamoqda...';
+  }
+}
 
-            const forwardDirs = playerIsUser ? [[-1, -1], [-1, 1]] : [[1, -1], [1, 1]];
-            const allDirs = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+ckRestartBtn.addEventListener('click', initCheckers);
 
-            for (const [dr, dc] of (king ? allDirs : forwardDirs)) {
-                const nr = r + dr;
-                const nc = c + dc;
-                if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && getValAt(board, nr, nc) === 0) {
-                    stepMoves.push({ toR: nr, toC: nc, capR: null, capC: null, isCapture: false });
-                }
-            }
+// --- PUZZLE (8-SURMA BOSHQOTIRMA) ---
+const PUZZLE_GOAL = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+let pzTiles = [...PUZZLE_GOAL];
+let pzMoves = 0;
+let pzSeconds = 0;
+let pzTimer = null;
+let pzSolved = false;
 
-            for (const [dr, dc] of allDirs) {
-                const midR = r + dr;
-                const midC = c + dc;
-                const jumpR = r + dr * 2;
-                const jumpC = c + dc * 2;
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
 
-                if (
-                    midR >= 0 && midR < 8 && midC >= 0 && midC < 8 &&
-                    jumpR >= 0 && jumpR < 8 && jumpC >= 0 && jumpC < 8
-                ) {
-                    const midVal = getValAt(board, midR, midC);
-                    const isEnemy = playerIsUser ? isAi(midVal) : isUser(midVal);
-                    if (isEnemy && getValAt(board, jumpR, jumpC) === 0) {
-                        captureMoves.push({
-                            toR: jumpR,
-                            toC: jumpC,
-                            capR: midR,
-                            capC: midC,
-                            isCapture: true
-                        });
-                    }
-                }
-            }
+function startPuzzleTimer() {
+  clearInterval(pzTimer);
+  pzTimer = setInterval(() => {
+    if (!pzSolved) {
+      pzSeconds++;
+      pzTimeEl.textContent = formatTime(pzSeconds);
+    }
+  }, 1000);
+}
 
-            return { stepMoves, captureMoves };
-        }
+function isAdjacent(idxA, idxB) {
+  const rA = Math.floor(idxA / 3), cA = idxA % 3;
+  const rB = Math.floor(idxB / 3), cB = idxB % 3;
+  return Math.abs(rA - rB) + Math.abs(cA - cB) === 1;
+}
 
-        function getAllPlayerMoves(board, side) {
-            const allCaptures = [];
-            const allSteps = [];
+function shufflePuzzle() {
+  let state = [...PUZZLE_GOAL];
+  let emptyIdx = 8;
+  let prevEmpty = -1;
 
-            for (let r = 0; r < 8; r++) {
-                for (let c = 0; c < 8; c++) {
-                    const v = getValAt(board, r, c);
-                    if ((side === 'user' && isUser(v)) || (side === 'ai' && isAi(v))) {
-                        const { stepMoves, captureMoves } = getValidMovesForPiece(board, r, c);
-                        captureMoves.forEach(m => allCaptures.push({ fromR: r, fromC: c, ...m }));
-                        stepMoves.forEach(m => allSteps.push({ fromR: r, fromC: c, ...m }));
-                    }
-                }
-            }
+  for (let step = 0; step < 90; step++) {
+    const neighbors = [];
+    for (let i = 0; i < 9; i++) {
+      if (i !== prevEmpty && isAdjacent(i, emptyIdx)) neighbors.push(i);
+    }
+    const pickIdx = neighbors[Math.floor(Math.random() * neighbors.length)];
+    [state[emptyIdx], state[pickIdx]] = [state[pickIdx], state[emptyIdx]];
+    prevEmpty = emptyIdx;
+    emptyIdx = pickIdx;
+  }
 
-            return allCaptures.length > 0 ? allCaptures : allSteps;
-        }
+  if (state.every((v, idx) => v === PUZZLE_GOAL[idx])) {
+    return shufflePuzzle();
+  }
+  return state;
+}
 
-        function applyMoveToBoard(board, move) {
-            const next = board.map(row => row.map(cell => (cell ? { ...cell } : 0)));
-            const moving = next[move.fromR][move.fromC];
-            next[move.fromR][move.fromC] = 0;
+function initPuzzle() {
+  pzTiles = shufflePuzzle();
+  pzMoves = 0;
+  pzSeconds = 0;
+  pzSolved = false;
+  pzMovesEl.textContent = '0';
+  pzTimeEl.textContent = '00:00';
+  pzBanner.textContent = '';
+  pzStatus.textContent = '1 dan 8 gacha tartiblang';
+  startPuzzleTimer();
+  renderPuzzle();
+}
 
-            if (move.isCapture && move.capR !== null) {
-                const capCell = next[move.capR][move.capC];
-                if (capCell && pieceRegistry.has(capCell.id)) {
-                    pieceRegistry.get(capCell.id).captured = true;
-                }
-                next[move.capR][move.capC] = 0;
-            }
+function renderPuzzle() {
+  const emptyIdx = pzTiles.indexOf(0);
+  puzzleBoardEl.innerHTML = '';
 
-            if (moving) {
-                if (moving.val === 1 && move.toR === 0) moving.val = 2;
-                if (moving.val === -1 && move.toR === 7) moving.val = -2;
-                const rec = pieceRegistry.get(moving.id);
-                if (rec) {
-                    rec.r = move.toR;
-                    rec.c = move.toC;
-                    rec.val = moving.val;
-                }
-            }
+  pzTiles.forEach((val, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'puzzle-tile';
+    if (val === 0) {
+      btn.classList.add('empty');
+      btn.setAttribute('aria-label', 'Bo‘sh katak');
+    } else {
+      btn.textContent = val;
+      if (val === idx + 1) btn.classList.add('correct');
+      if (!pzSolved && isAdjacent(idx, emptyIdx)) {
+        btn.classList.add('movable');
+        btn.addEventListener('click', () => handlePuzzleMove(idx, emptyIdx));
+      }
+    }
+    puzzleBoardEl.appendChild(btn);
+  });
+}
 
-            next[move.toR][move.toC] = moving;
-            return next;
-        }
+function handlePuzzleMove(tileIdx, emptyIdx) {
+  if (pzSolved || !isAdjacent(tileIdx, emptyIdx)) return;
+  [pzTiles[emptyIdx], pzTiles[tileIdx]] = [pzTiles[tileIdx], pzTiles[emptyIdx]];
+  pzMoves++;
+  pzMovesEl.textContent = pzMoves;
+  renderPuzzle();
 
-        function syncPiecePositions() {
-            const boardSize = piecesLayerEl.clientWidth;
-            if (!boardSize) return;
-            const sqSize = boardSize / 8;
+  if (pzTiles.every((v, i) => v === PUZZLE_GOAL[i])) {
+    pzSolved = true;
+    clearInterval(pzTimer);
+    pzStatus.textContent = 'Boshqotirma yechildi!';
+    pzBanner.textContent = `🎉 Ajoyib! ${pzMoves} yurish va ${formatTime(pzSeconds)} ichida yig‘ildi!`;
+  }
+}
 
-            pieceRegistry.forEach((rec) => {
-                let el = piecesLayerEl.querySelector(`[data-pid="${rec.id}"]`);
-                if (!el) {
-                    el = document.createElement('div');
-                    el.className = 'piece-token';
-                    el.dataset.pid = rec.id;
-                    const disc = document.createElement('div');
-                    disc.className = 'piece-disc';
-                    el.appendChild(disc);
-                    piecesLayerEl.appendChild(el);
-                }
+pzShuffleBtn.addEventListener('click', initPuzzle);
 
-                el.style.width = `${sqSize}px`;
-                el.style.height = `${sqSize}px`;
-                el.style.transform = `translate3d(${rec.c * sqSize}px, ${rec.r * sqSize}px, 0)`;
+// --- X VA 0 ---
+let tttBoard = Array(9).fill(null);
+let tttTurn = 'X';
+let tttOver = false;
+let tttUserWins = 0;
+let tttAiWins = 0;
 
-                el.classList.toggle('user', isUser(rec.val));
-                el.classList.toggle('ai', isAi(rec.val));
-                el.classList.toggle('king', isKing(rec.val));
-                el.classList.toggle('captured', Boolean(rec.captured));
+const WIN_LINES = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8],
+  [0, 3, 6], [1, 4, 7], [2, 5, 8],
+  [0, 4, 8], [2, 4, 6]
+];
 
-                const isSel = selectedPiece && selectedPiece.r === rec.r && selectedPiece.c === rec.c && !rec.captured;
-                el.classList.toggle('selected', Boolean(isSel));
-            });
+function checkTttWinner(b) {
+  for (const line of WIN_LINES) {
+    const [a, c1, c2] = line;
+    if (b[a] && b[a] === b[c1] && b[a] === b[c2]) {
+      return { winner: b[a], line };
+    }
+  }
+  if (b.every(cell => cell !== null)) {
+    return { winner: 'draw', line: [] };
+  }
+  return null;
+}
 
-            // Uzoq vaqt oldin o'chirilgan donalarni DOM'dan tozalash
-            piecesLayerEl.querySelectorAll('.piece-token.captured').forEach((el) => {
-                setTimeout(() => {
-                    if (el.classList.contains('captured')) el.remove();
-                }, 320);
-            });
-        }
+function initTtt() {
+  tttBoard = Array(9).fill(null);
+  tttTurn = 'X';
+  tttOver = false;
+  tttBanner.textContent = '';
+  tttDot.classList.remove('ai');
+  tttStatus.textContent = 'Sizning navbatingiz (X)';
+  renderTtt();
+}
 
-        function renderCheckers() {
-            const legalMoves = ckTurn === 'user' && !ckGameOver ? getAllPlayerMoves(ckBoard, 'user') : [];
-            const selectedMoves = selectedPiece
-                ? legalMoves.filter(m => m.fromR === selectedPiece.r && m.fromC === selectedPiece.c)
-                : [];
+function renderTtt(winLine = []) {
+  tttBoardEl.innerHTML = '';
+  tttBoard.forEach((mark, idx) => {
+    const cell = document.createElement('button');
+    cell.className = 'ttt-cell';
+    if (mark) {
+      cell.classList.add('taken');
+      cell.classList.add(mark === 'X' ? 'x-mark' : 'o-mark');
+      const span = document.createElement('span');
+      span.textContent = mark;
+      cell.appendChild(span);
+    }
+    if (winLine.includes(idx)) {
+      cell.classList.add('win-cell');
+    }
+    cell.addEventListener('click', () => handleTttClick(idx));
+    tttBoardEl.appendChild(cell);
+  });
+}
 
-            let userCnt = 0;
-            let aiCnt = 0;
+function handleTttClick(idx) {
+  if (tttOver || tttTurn !== 'X' || tttBoard[idx]) return;
+  tttBoard[idx] = 'X';
+  const outcome = checkTttWinner(tttBoard);
+  if (outcome) {
+    finishTtt(outcome);
+    return;
+  }
+  tttTurn = 'O';
+  tttDot.classList.add('ai');
+  tttStatus.textContent = 'AI yurmoqda (0)...';
+  renderTtt();
 
-            for (let r = 0; r < 8; r++) {
-                for (let c = 0; c < 8; c++) {
-                    const val = getValAt(ckBoard, r, c);
-                    if (isUser(val)) userCnt++;
-                    if (isAi(val)) aiCnt++;
-
-                    const sq = checkersGridEl.children[r * 8 + c];
-                    sq.classList.remove('highlight-move', 'highlight-capture');
-                    const targetMove = selectedMoves.find(m => m.toR === r && m.toC === c);
-                    if (targetMove) {
-                        sq.classList.add(targetMove.isCapture ? 'highlight-capture' : 'highlight-move');
-                    }
-                }
-            }
-
-            syncPiecePositions();
-            ckUserCountEl.textContent = userCnt;
-            ckAiCountEl.textContent = aiCnt;
-            checkCheckersEnd(userCnt, aiCnt);
-        }
-
-        function handleCheckersSquareClick(r, c) {
-            if (ckGameOver || ckTurn !== 'user') return;
-
-            const legalMoves = getAllPlayerMoves(ckBoard, 'user');
-            if (!legalMoves.length) return;
-
-            if (selectedPiece) {
-                const chosenMove = legalMoves.find(
-                    m => m.fromR === selectedPiece.r && m.fromC === selectedPiece.c && m.toR === r && m.toC === c
-                );
-                if (chosenMove) {
-                    const wasCapture = chosenMove.isCapture;
-                    ckBoard = applyMoveToBoard(ckBoard, chosenMove);
-                    selectedPiece = null;
-
-                    if (wasCapture) {
-                        const followUps = getValidMovesForPiece(ckBoard, chosenMove.toR, chosenMove.toC).captureMoves;
-                        if (followUps.length > 0) {
-                            selectedPiece = { r: chosenMove.toR, c: chosenMove.toC };
-                            renderCheckers();
-                            ckBanner.textContent = 'Ketma-ket urish mumkin! Yana urib ko‘ring.';
-                            return;
-                        }
-                    }
-
-                    ckBanner.textContent = '';
-                    ckTurn = 'ai';
-                    renderCheckers();
-                    updateCheckersStatus();
-
-                    if (!ckGameOver) {
-                        aiTimer = setTimeout(runAiCheckersTurn, 460);
-                    }
-                    return;
-                }
-            }
-
-            if (isUser(getValAt(ckBoard, r, c))) {
-                const hasMove = legalMoves.some(m => m.fromR === r && m.fromC === c);
-                if (hasMove) {
-                    selectedPiece = { r, c };
-                    renderCheckers();
-                } else {
-                    ckBanner.textContent = 'Majburiy urish yoki boshqa dona yurishi kerak!';
-                }
-            } else {
-                selectedPiece = null;
-                renderCheckers();
-            }
-        }
-
-        function runAiCheckersTurn() {
-            if (ckGameOver || ckTurn !== 'ai') return;
-
-            const moves = getAllPlayerMoves(ckBoard, 'ai');
-            if (!moves.length) {
-                ckGameOver = true;
-                ckBanner.textContent = '🎉 Siz g‘alaba qozondingiz!';
-                return;
-            }
-
-            let bestMove = moves[0];
-            let bestScore = -Infinity;
-
-            for (const m of moves) {
-                let sc = Math.random() * 1.5;
-                if (m.isCapture) sc += 12;
-                if (m.toR === 7 && getValAt(ckBoard, m.fromR, m.fromC) === -1) sc += 8;
-                sc += (3.5 - Math.abs(3.5 - m.toC)) * 0.4;
-                if (sc > bestScore) {
-                    bestScore = sc;
-                    bestMove = m;
-                }
-            }
-
-            ckBoard = applyMoveToBoard(ckBoard, bestMove);
-
-            let curR = bestMove.toR;
-            let curC = bestMove.toC;
-            if (bestMove.isCapture) {
-                let guard = 0;
-                while (guard++ < 6) {
-                    const nextCaps = getValidMovesForPiece(ckBoard, curR, curC).captureMoves;
-                    if (!nextCaps.length) break;
-                    const chain = nextCaps[0];
-                    ckBoard = applyMoveToBoard(ckBoard, { fromR: curR, fromC: curC, ...chain });
-                    curR = chain.toR;
-                    curC = chain.toC;
-                }
-            }
-
-            ckTurn = 'user';
-            renderCheckers();
-            updateCheckersStatus();
-        }
-
-        function checkCheckersEnd(userCnt, aiCnt) {
-            if (ckGameOver) return;
-            if (aiCnt === 0) {
-                ckGameOver = true;
-                ckBanner.textContent = '🎉 Tabriklaymiz! Siz g‘alaba qozondingiz!';
-                return;
-            }
-            if (userCnt === 0) {
-                ckGameOver = true;
-                ckBanner.textContent = 'AI g‘alaba qozondi! Qayta urinib ko‘ring.';
-                return;
-            }
-            const nextMoves = getAllPlayerMoves(ckBoard, ckTurn);
-            if (!nextMoves.length) {
-                ckGameOver = true;
-                ckBanner.textContent = ckTurn === 'ai'
-                    ? '🎉 Siz g‘alaba qozondingiz! AI qamalib qoldi.'
-                    : 'Sizda yurish qolmadi — AI yutdi.';
-            }
-        }
-
-        function updateCheckersStatus() {
-            if (ckGameOver) {
-                ckStatus.textContent = 'Partiya yakunlandi';
-                return;
-            }
-            if (ckTurn === 'user') {
-                ckDot.classList.remove('ai');
-                ckStatus.textContent = 'Sizning navbatingiz (Ko‘k)';
-            } else {
-                ckDot.classList.add('ai');
-                ckStatus.textContent = 'AI o‘ylamoqda...';
-            }
-        }
-
-        ckRestartBtn.addEventListener('click', initCheckers);
-
-        // --- X VA 0 ---
-        let tttBoard = Array(9).fill(null);
-        let tttTurn = 'X';
-        let tttOver = false;
-        let tttUserWins = 0;
-        let tttAiWins = 0;
-
-        const WIN_LINES = [
-            [0, 1, 2], [3, 4, 5], [6, 7, 8],
-            [0, 3, 6], [1, 4, 7], [2, 5, 8],
-            [0, 4, 8], [2, 4, 6]
-        ];
-
-        function checkTttWinner(b) {
-            for (const line of WIN_LINES) {
-                const [a, c1, c2] = line;
-                if (b[a] && b[a] === b[c1] && b[a] === b[c2]) {
-                    return { winner: b[a], line };
-                }
-            }
-            if (b.every(cell => cell !== null)) {
-                return { winner: 'draw', line: [] };
-            }
-            return null;
-        }
-
-        function initTtt() {
-            tttBoard = Array(9).fill(null);
-            tttTurn = 'X';
-            tttOver = false;
-            tttBanner.textContent = '';
-            tttDot.classList.remove('ai');
-            tttStatus.textContent = 'Sizning navbatingiz (X)';
-            renderTtt();
-        }
-
-        function renderTtt(winLine = []) {
-            tttBoardEl.innerHTML = '';
-            tttBoard.forEach((mark, idx) => {
-                const cell = document.createElement('button');
-                cell.className = 'ttt-cell';
-                if (mark) {
-                    cell.classList.add('taken');
-                    cell.classList.add(mark === 'X' ? 'x-mark' : 'o-mark');
-                    const span = document.createElement('span');
-                    span.textContent = mark;
-                    cell.appendChild(span);
-                }
-                if (winLine.includes(idx)) {
-                    cell.classList.add('win-cell');
-                }
-                cell.addEventListener('click', () => handleTttClick(idx));
-                tttBoardEl.appendChild(cell);
-            });
-        }
-
-        function handleTttClick(idx) {
-            if (tttOver || tttTurn !== 'X' || tttBoard[idx]) return;
-
-            tttBoard[idx] = 'X';
-            const outcome = checkTttWinner(tttBoard);
-            if (outcome) {
-                finishTtt(outcome);
-                return;
-            }
-
-            tttTurn = 'O';
-            tttDot.classList.add('ai');
-            tttStatus.textContent = 'AI yurmoqda (0)...';
-            renderTtt();
-
-            setTimeout(() => {
-                if (tttOver) return;
-                const aiIdx = chooseAiTttMove(tttBoard);
-                if (aiIdx !== -1) tttBoard[aiIdx] = 'O';
-                const afterAi = checkTttWinner(tttBoard);
-                if (afterAi) {
-                    finishTtt(afterAi);
-                } else {
-                    tttTurn = 'X';
-                    tttDot.classList.remove('ai');
-                    tttStatus.textContent = 'Sizning navbatingiz (X)';
-                    renderTtt();
-                }
-            }, 320);
-        }
-
-        function chooseAiTttMove(b) {
-            for (let i = 0; i < 9; i++) {
-                if (!b[i]) {
-                    const copy = [...b];
-                    copy[i] = 'O';
-                    if (checkTttWinner(copy)?.winner === 'O') return i;
-                }
-            }
-            for (let i = 0; i < 9; i++) {
-                if (!b[i]) {
-                    const copy = [...b];
-                    copy[i] = 'X';
-                    if (checkTttWinner(copy)?.winner === 'X') return i;
-                }
-            }
-            if (!b[4]) return 4;
-            const corners = [0, 2, 6, 8].filter(i => !b[i]);
-            if (corners.length) return corners[Math.floor(Math.random() * corners.length)];
-            const open = b.map((v, i) => (v ? null : i)).filter(v => v !== null);
-            return open.length ? open[Math.floor(Math.random() * open.length)] : -1;
-        }
-
-        function finishTtt(outcome) {
-            tttOver = true;
-            renderTtt(outcome.line);
-
-            if (outcome.winner === 'X') {
-                tttUserWins++;
-                tttUserWinsEl.textContent = tttUserWins;
-                tttBanner.textContent = '🎉 Siz yutdingiz!';
-                tttStatus.textContent = 'G‘alaba (X)';
-            } else if (outcome.winner === 'O') {
-                tttAiWins++;
-                tttAiWinsEl.textContent = tttAiWins;
-                tttBanner.textContent = 'AI (0) g‘alaba qozondi!';
-                tttStatus.textContent = 'AI yutdi (0)';
-            } else {
-                tttBanner.textContent = 'Durrang! Yana bir o‘yin o‘ynang.';
-                tttStatus.textContent = 'Durrang';
-            }
-        }
-
-        tttRestartBtn.addEventListener('click', initTtt);
-
-        window.addEventListener('resize', syncPiecePositions);
-        initCheckers();
-        initTtt();
-    </script>
-</body>
-</html>
+  setTimeout(() => {
+    if (tttOver) return;
+    const aiIdx = chooseAiTttMove(tttBoard);
+    if
