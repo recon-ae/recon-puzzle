@@ -71,18 +71,13 @@ body {
   z-index: 2;
   width: 100%;
   max-width: 420px;
-  background: rgba(15, 23, 42, 0.72);
+  background: rgba(15, 23, 42, 0.78);
   backdrop-filter: blur(32px) saturate(165%);
   -webkit-backdrop-filter: blur(32px) saturate(165%);
   border-radius: 32px;
   padding: 20px;
   border: 1.5px solid var(--glass-line);
   box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.25);
-  animation: cardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-@keyframes cardEnter {
-  from { opacity: 0; transform: translateY(14px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 .header {
   display: flex;
@@ -136,7 +131,7 @@ body {
   box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
 }
 .glass-btn.active-tab {
-  background: rgba(56, 189, 248, 0.2);
+  background: rgba(56, 189, 248, 0.22);
   border-color: var(--sky);
   color: var(--sky);
 }
@@ -183,16 +178,8 @@ body {
 }
 .mini-scores b { color: #ffffff; }
 .screen { display: none; }
-.screen.active {
-  display: block;
-  animation: screenSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-@keyframes screenSlide {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+.screen.active { display: block; }
 
-/* PUZZLE CONTROLS */
 .pz-toolbar {
   display: flex;
   gap: 8px;
@@ -204,7 +191,6 @@ body {
   font-size: 0.78rem;
 }
 
-/* PUZZLE BOARD */
 .puzzle-board {
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -214,13 +200,12 @@ body {
   border-radius: 22px;
   background: rgba(255, 255, 255, 0.05);
   border: 1.5px solid rgba(255, 255, 255, 0.16);
-  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 .puzzle-tile {
   position: relative;
   border-radius: 16px;
-  background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
-  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98));
+  border: 1.5px solid rgba(56, 189, 248, 0.4);
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   display: flex;
   align-items: center;
@@ -230,17 +215,14 @@ body {
   color: #f8fafc;
   cursor: pointer;
   overflow: hidden;
-  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.16s ease, border-color 0.2s ease;
 }
 .puzzle-tile.sz4 { font-size: 1.45rem; border-radius: 13px; }
-.puzzle-tile.movable {
-  border-color: rgba(56, 189, 248, 0.8);
-  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-}
+.puzzle-tile.movable { border-color: rgba(56, 189, 248, 0.85); }
 .puzzle-tile.movable:hover { transform: translateY(-2px); }
 .puzzle-tile:active { transform: scale(0.94); }
 .puzzle-tile.correct {
-  border-color: rgba(16, 185, 129, 0.8);
+  border-color: rgba(16, 185, 129, 0.85);
   color: #34d399;
 }
 .puzzle-tile.has-img .tile-badge {
@@ -249,7 +231,7 @@ body {
   left: 6px;
   font-size: 0.68rem;
   font-weight: 800;
-  background: rgba(15, 23, 42, 0.72);
+  background: rgba(15, 23, 42, 0.75);
   color: #fff;
   padding: 2px 6px;
   border-radius: 7px;
@@ -261,7 +243,6 @@ body {
   cursor: default;
 }
 
-/* SHASHKA DOSKASI */
 .checkers-wrap {
   position: relative;
   width: 100%;
@@ -269,7 +250,6 @@ body {
   border-radius: 22px;
   overflow: hidden;
   border: 1.5px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
   background: #0f172a;
 }
 .checkers-grid {
@@ -294,7 +274,6 @@ body {
   height: 34%;
   border-radius: 50%;
   background: #38bdf8;
-  box-shadow: 0 0 10px #38bdf8;
 }
 .sq.highlight-capture::after {
   content: "";
@@ -313,36 +292,31 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
 .piece-disc {
   width: 78%;
   height: 78%;
   border-radius: 50%;
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .piece-token.user .piece-disc {
   background: radial-gradient(circle at 30% 28%, #e0f2fe 0%, #38bdf8 48%, #0284c7 100%);
   border: 2px solid #ffffff;
-  box-shadow: 0 5px 12px rgba(2, 132, 199, 0.5);
 }
 .piece-token.ai .piece-disc {
   background: radial-gradient(circle at 30% 28%, #ffedd5 0%, #fb923c 48%, #ea580c 100%);
   border: 2px solid #ffffff;
-  box-shadow: 0 5px 12px rgba(234, 88, 12, 0.5);
 }
 .piece-token.selected .piece-disc {
-  transform: scale(1.14) translateY(-2px);
-  box-shadow: 0 0 0 3px #ffffff, 0 0 16px #38bdf8;
+  transform: scale(1.12);
+  box-shadow: 0 0 0 3px #ffffff;
 }
 .piece-token.king .piece-disc::after { content: "👑"; font-size: 0.92rem; }
 .piece-token.captured .piece-disc { transform: scale(0.15); opacity: 0; }
 
-/* X VA 0 DOSKASI */
 .ttt-board {
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -365,15 +339,11 @@ body {
   font-size: 2.5rem;
   font-weight: 850;
   cursor: pointer;
-  transition: transform 0.18s ease, background 0.2s ease;
 }
-.ttt-cell:hover:not(.taken) { background: rgba(51, 65, 85, 0.95); transform: translateY(-2px); }
 .ttt-cell.x-mark { color: var(--sky); }
 .ttt-cell.o-mark { color: var(--coral); }
-.ttt-cell.win-cell {
-  background: rgba(16, 185, 129, 0.25);
-  border-color: var(--mint);
-}
+.ttt-cell.win-cell { background: rgba(16, 185, 129, 0.25); border-color: var(--mint); }
+
 .result-banner {
   margin-top: 10px;
   text-align: center;
@@ -407,7 +377,6 @@ body {
     </div>
   </div>
 
-  <!-- PUZZLE EKRANI (ASOSIY) -->
   <div class="screen active" id="puzzleScreen">
     <div class="status-strip">
       <div class="turn-pill">
@@ -435,7 +404,6 @@ body {
     </div>
   </div>
 
-  <!-- SHASHKA EKRANI -->
   <div class="screen" id="checkersScreen">
     <div class="status-strip">
       <div class="turn-pill">
@@ -457,7 +425,6 @@ body {
     </div>
   </div>
 
-  <!-- X VA 0 EKRANI -->
   <div class="screen" id="tttScreen">
     <div class="status-strip">
       <div class="turn-pill">
@@ -483,7 +450,6 @@ const headerSub = document.getElementById('headerSub');
 const tabPuzzle = document.getElementById('tabPuzzle');
 const tabCheckers = document.getElementById('tabCheckers');
 const tabTtt = document.getElementById('tabTtt');
-
 const puzzleScreen = document.getElementById('puzzleScreen');
 const checkersScreen = document.getElementById('checkersScreen');
 const tttScreen = document.getElementById('tttScreen');
@@ -492,7 +458,6 @@ function switchTab(mode) {
   puzzleScreen.classList.toggle('active', mode === 'puzzle');
   checkersScreen.classList.toggle('active', mode === 'checkers');
   tttScreen.classList.toggle('active', mode === 'ttt');
-
   tabPuzzle.classList.toggle('active-tab', mode === 'puzzle');
   tabCheckers.classList.toggle('active-tab', mode === 'checkers');
   tabTtt.classList.toggle('active-tab', mode === 'ttt');
@@ -514,7 +479,7 @@ tabPuzzle.addEventListener('click', () => switchTab('puzzle'));
 tabCheckers.addEventListener('click', () => switchTab('checkers'));
 tabTtt.addEventListener('click', () => switchTab('ttt'));
 
-// ================= PUZZLE =================
+// PUZZLE
 const puzzleBoardEl = document.getElementById('puzzleBoard');
 const pzStatus = document.getElementById('pzStatus');
 const pzMovesEl = document.getElementById('pzMoves');
@@ -527,18 +492,10 @@ const imgPickBtn = document.getElementById('imgPickBtn');
 const imgInput = document.getElementById('imgInput');
 const pzClearImgBtn = document.getElementById('pzClearImgBtn');
 
-let pzSize = 3;
-let pzTiles = [];
-let pzMoves = 0;
-let pzSeconds = 0;
-let pzTimer = null;
-let pzSolved = false;
-let pzImgUrl = null;
+let pzSize = 3, pzTiles = [], pzMoves = 0, pzSeconds = 0, pzTimer = null, pzSolved = false, pzImgUrl = null;
 
 function formatTime(sec) {
-  const m = String(Math.floor(sec / 60)).padStart(2, '0');
-  const s = String(sec % 60).padStart(2, '0');
-  return `${m}:${s}`;
+  return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
 }
 
 function startPuzzleTimer() {
@@ -551,32 +508,24 @@ function startPuzzleTimer() {
   }, 1000);
 }
 
-function isAdjacent(idxA, idxB, size) {
-  const rA = Math.floor(idxA / size), cA = idxA % size;
-  const rB = Math.floor(idxB / size), cB = idxB % size;
-  return Math.abs(rA - rB) + Math.abs(cA - cB) === 1;
+function isAdjacent(a, b, size) {
+  return Math.abs(Math.floor(a / size) - Math.floor(b / size)) + Math.abs((a % size) - (b % size)) === 1;
 }
 
 function generateShuffledBoard(size) {
   const total = size * size;
   const goal = Array.from({ length: total }, (_, i) => (i === total - 1 ? 0 : i + 1));
-  let state = [...goal];
-  let emptyIdx = total - 1;
-  let prevEmpty = -1;
+  let state = [...goal], emptyIdx = total - 1, prevEmpty = -1;
   const steps = size === 3 ? 90 : 180;
-
   for (let s = 0; s < steps; s++) {
     const neighbors = [];
-    for (let i = 0; i < total; i++) {
-      if (i !== prevEmpty && isAdjacent(i, emptyIdx, size)) neighbors.push(i);
-    }
+    for (let i = 0; i < total; i++) if (i !== prevEmpty && isAdjacent(i, emptyIdx, size)) neighbors.push(i);
     const pickIdx = neighbors[Math.floor(Math.random() * neighbors.length)];
     [state[emptyIdx], state[pickIdx]] = [state[pickIdx], state[emptyIdx]];
     prevEmpty = emptyIdx;
     emptyIdx = pickIdx;
   }
-  if (state.every((v, i) => v === goal[i])) return generateShuffledBoard(size);
-  return state;
+  return state.every((v, i) => v === goal[i]) ? generateShuffledBoard(size) : state;
 }
 
 function initPuzzle() {
@@ -593,7 +542,6 @@ function initPuzzle() {
 }
 
 function renderPuzzle() {
-  const total = pzSize * pzSize;
   const emptyIdx = pzTiles.indexOf(0);
   puzzleBoardEl.style.gridTemplateColumns = `repeat(${pzSize}, 1fr)`;
   puzzleBoardEl.style.gridTemplateRows = `repeat(${pzSize}, 1fr)`;
@@ -601,22 +549,19 @@ function renderPuzzle() {
 
   pzTiles.forEach((val, idx) => {
     const btn = document.createElement('button');
+    btn.type = 'button';
     btn.className = 'puzzle-tile';
     if (pzSize === 4) btn.classList.add('sz4');
-
     if (val === 0) {
       btn.classList.add('empty');
     } else {
       if (val === idx + 1) btn.classList.add('correct');
-
       if (pzImgUrl) {
         btn.classList.add('has-img');
-        const origIdx = val - 1;
-        const origRow = Math.floor(origIdx / pzSize);
-        const origCol = origIdx % pzSize;
+        const orig = val - 1, r = Math.floor(orig / pzSize), c = orig % pzSize;
         btn.style.backgroundImage = `url(${pzImgUrl})`;
         btn.style.backgroundSize = `${pzSize * 100}% ${pzSize * 100}%`;
-        btn.style.backgroundPosition = `${(origCol / (pzSize - 1)) * 100}% ${(origRow / (pzSize - 1)) * 100}%`;
+        btn.style.backgroundPosition = `${(c / (pzSize - 1)) * 100}% ${(r / (pzSize - 1)) * 100}%`;
         const badge = document.createElement('span');
         badge.className = 'tile-badge';
         badge.textContent = val;
@@ -624,47 +569,29 @@ function renderPuzzle() {
       } else {
         btn.textContent = val;
       }
-
       if (!pzSolved && isAdjacent(idx, emptyIdx, pzSize)) {
         btn.classList.add('movable');
-        btn.addEventListener('click', () => handlePuzzleMove(idx, emptyIdx));
+        btn.addEventListener('click', () => {
+          [pzTiles[emptyIdx], pzTiles[idx]] = [pzTiles[idx], pzTiles[emptyIdx]];
+          pzMoves++;
+          pzMovesEl.textContent = pzMoves;
+          renderPuzzle();
+          const total = pzSize * pzSize;
+          if (pzTiles.every((v, i) => (i === total - 1 ? v === 0 : v === i + 1))) {
+            pzSolved = true;
+            clearInterval(pzTimer);
+            pzStatus.textContent = 'Boshqotirma yechildi!';
+            pzBanner.textContent = `🎉 ${pzMoves} yurish va ${formatTime(pzSeconds)} da yig‘ildi!`;
+          }
+        });
       }
     }
     puzzleBoardEl.appendChild(btn);
   });
 }
 
-function handlePuzzleMove(tileIdx, emptyIdx) {
-  if (pzSolved || !isAdjacent(tileIdx, emptyIdx, pzSize)) return;
-  [pzTiles[emptyIdx], pzTiles[tileIdx]] = [pzTiles[tileIdx], pzTiles[emptyIdx]];
-  pzMoves++;
-  pzMovesEl.textContent = pzMoves;
-  renderPuzzle();
-
-  const total = pzSize * pzSize;
-  const won = pzTiles.every((v, i) => (i === total - 1 ? v === 0 : v === i + 1));
-  if (won) {
-    pzSolved = true;
-    clearInterval(pzTimer);
-    pzStatus.textContent = 'Boshqotirma yechildi!';
-    pzBanner.textContent = `🎉 Tabriklaymiz! ${pzMoves} yurish va ${formatTime(pzSeconds)} da yig‘ildi!`;
-  }
-}
-
-sz3Btn.addEventListener('click', () => {
-  pzSize = 3;
-  sz3Btn.classList.add('active-tab');
-  sz4Btn.classList.remove('active-tab');
-  initPuzzle();
-});
-
-sz4Btn.addEventListener('click', () => {
-  pzSize = 4;
-  sz4Btn.classList.add('active-tab');
-  sz3Btn.classList.remove('active-tab');
-  initPuzzle();
-});
-
+sz3Btn.addEventListener('click', () => { pzSize = 3; sz3Btn.classList.add('active-tab'); sz4Btn.classList.remove('active-tab'); initPuzzle(); });
+sz4Btn.addEventListener('click', () => { pzSize = 4; sz4Btn.classList.add('active-tab'); sz3Btn.classList.remove('active-tab'); initPuzzle(); });
 imgPickBtn.addEventListener('click', () => imgInput.click());
 imgInput.addEventListener('change', (e) => {
   const file = e.target.files && e.target.files[0];
@@ -674,7 +601,6 @@ imgInput.addEventListener('change', (e) => {
   pzClearImgBtn.style.display = 'inline-flex';
   initPuzzle();
 });
-
 pzClearImgBtn.addEventListener('click', () => {
   if (pzImgUrl) URL.revokeObjectURL(pzImgUrl);
   pzImgUrl = null;
@@ -682,10 +608,9 @@ pzClearImgBtn.addEventListener('click', () => {
   pzClearImgBtn.style.display = 'none';
   initPuzzle();
 });
-
 pzShuffleBtn.addEventListener('click', initPuzzle);
 
-// ================= SHASHKA =================
+// SHASHKA
 const checkersGridEl = document.getElementById('checkersGrid');
 const piecesLayerEl = document.getElementById('piecesLayer');
 const ckDot = document.getElementById('ckDot');
@@ -695,27 +620,19 @@ const ckAiCountEl = document.getElementById('ckAiCount');
 const ckBanner = document.getElementById('ckBanner');
 const ckRestartBtn = document.getElementById('ckRestartBtn');
 
-let ckBoard = [];
-let ckTurn = 'user';
-let selectedPiece = null;
-let ckGameOver = false;
-let aiTimer = null;
-let nextPieceId = 1;
-let pieceRegistry = new Map();
-
-function isUser(val) { return val === 1 || val === 2; }
-function isAi(val) { return val === -1 || val === -2; }
-function isKing(val) { return Math.abs(val) === 2; }
+let ckBoard = [], ckTurn = 'user', selectedPiece = null, ckGameOver = false, aiTimer = null, nextPieceId = 1, pieceRegistry = new Map();
+const isUser = v => v === 1 || v === 2;
+const isAi = v => v === -1 || v === -2;
+const isKing = v => Math.abs(v) === 2;
+const getValAt = (b, r, c) => (b[r][c] ? b[r][c].val : 0);
 
 function buildStaticSquares() {
   checkersGridEl.innerHTML = '';
-  for (let r = 0; r < 8; r++) {
-    for (let c = 0; c < 8; c++) {
-      const sq = document.createElement('div');
-      sq.className = `sq ${(r + c) % 2 === 0 ? 'light' : 'dark'}`;
-      sq.addEventListener('click', () => handleCheckersSquareClick(r, c));
-      checkersGridEl.appendChild(sq);
-    }
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    const sq = document.createElement('div');
+    sq.className = `sq ${(r + c) % 2 === 0 ? 'light' : 'dark'}`;
+    sq.addEventListener('click', () => handleCheckersSquareClick(r, c));
+    checkersGridEl.appendChild(sq);
   }
 }
 
@@ -726,56 +643,225 @@ function initCheckers() {
   pieceRegistry.clear();
   nextPieceId = 1;
   ckBoard = Array.from({ length: 8 }, () => Array(8).fill(0));
-  ckTurn = 'user';
-  selectedPiece = null;
-  ckGameOver = false;
-  ckBanner.textContent = '';
+  ckTurn = 'user'; selectedPiece = null; ckGameOver = false; ckBanner.textContent = '';
 
-  for (let r = 0; r < 8; r++) {
-    for (let c = 0; c < 8; c++) {
-      if ((r + c) % 2 === 1) {
-        if (r < 3) {
-          const id = nextPieceId++;
-          ckBoard[r][c] = { id, val: -1 };
-          pieceRegistry.set(id, { id, r, c, val: -1, captured: false });
-        } else if (r > 4) {
-          const id = nextPieceId++;
-          ckBoard[r][c] = { id, val: 1 };
-          pieceRegistry.set(id, { id, r, c, val: 1, captured: false });
-        }
-      }
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    if ((r + c) % 2 === 1) {
+      if (r < 3) { const id = nextPieceId++; ckBoard[r][c] = { id, val: -1 }; pieceRegistry.set(id, { id, r, c, val: -1, captured: false }); }
+      else if (r > 4) { const id = nextPieceId++; ckBoard[r][c] = { id, val: 1 }; pieceRegistry.set(id, { id, r, c, val: 1, captured: false }); }
     }
   }
   renderCheckers();
   updateCheckersStatus();
 }
 
-function getValAt(board, r, c) {
-  const cell = board[r][c];
-  return cell ? cell.val : 0;
-}
-
 function getValidMovesForPiece(board, r, c) {
   const val = getValAt(board, r, c);
   if (!val) return { stepMoves: [], captureMoves: [] };
-  const playerIsUser = isUser(val);
-  const king = isKing(val);
-  const stepMoves = [];
-  const captureMoves = [];
+  const playerIsUser = isUser(val), king = isKing(val), stepMoves = [], captureMoves = [];
   const forwardDirs = playerIsUser ? [[-1, -1], [-1, 1]] : [[1, -1], [1, 1]];
   const allDirs = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
 
   for (const [dr, dc] of (king ? allDirs : forwardDirs)) {
     const nr = r + dr, nc = c + dc;
-    if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && getValAt(board, nr, nc) === 0) {
-      stepMoves.push({ toR: nr, toC: nc, capR: null, capC: null, isCapture: false });
-    }
+    if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && getValAt(board, nr, nc) === 0) stepMoves.push({ toR: nr, toC: nc, capR: null, capC: null, isCapture: false });
   }
-
   for (const [dr, dc] of allDirs) {
-    const midR = r + dr, midC = c + dc;
-    const jumpR = r + dr * 2, jumpC = c + dc * 2;
+    const midR = r + dr, midC = c + dc, jumpR = r + dr * 2, jumpC = c + dc * 2;
     if (midR >= 0 && midR < 8 && midC >= 0 && midC < 8 && jumpR >= 0 && jumpR < 8 && jumpC >= 0 && jumpC < 8) {
       const midVal = getValAt(board, midR, midC);
-      const isEnemy = playerIsUser ? isAi(midVal) : isUser(midVal);
-      if (isEnemy && getValAt
+      if ((playerIsUser ? isAi(midVal) : isUser(midVal)) && getValAt(board, jumpR, jumpC) === 0) {
+        captureMoves.push({ toR: jumpR, toC: jumpC, capR: midR, capC: midC, isCapture: true });
+      }
+    }
+  }
+  return { stepMoves, captureMoves };
+}
+
+function getAllPlayerMoves(board, side) {
+  const allCaptures = [], allSteps = [];
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    const v = getValAt(board, r, c);
+    if ((side === 'user' && isUser(v)) || (side === 'ai' && isAi(v))) {
+      const { stepMoves, captureMoves } = getValidMovesForPiece(board, r, c);
+      captureMoves.forEach(m => allCaptures.push({ fromR: r, fromC: c, ...m }));
+      stepMoves.forEach(m => allSteps.push({ fromR: r, fromC: c, ...m }));
+    }
+  }
+  return allCaptures.length > 0 ? allCaptures : allSteps;
+}
+
+function applyMoveToBoard(board, move) {
+  const next = board.map(row => row.map(cell => (cell ? { ...cell } : 0)));
+  const moving = next[move.fromR][move.fromC];
+  next[move.fromR][move.fromC] = 0;
+  if (move.isCapture && move.capR !== null) {
+    const capCell = next[move.capR][move.capC];
+    if (capCell && pieceRegistry.has(capCell.id)) pieceRegistry.get(capCell.id).captured = true;
+    next[move.capR][move.capC] = 0;
+  }
+  if (moving) {
+    if (moving.val === 1 && move.toR === 0) moving.val = 2;
+    if (moving.val === -1 && move.toR === 7) moving.val = -2;
+    const rec = pieceRegistry.get(moving.id);
+    if (rec) { rec.r = move.toR; rec.c = move.toC; rec.val = moving.val; }
+  }
+  next[move.toR][move.toC] = moving;
+  return next;
+}
+
+function syncPiecePositions() {
+  const boardSize = piecesLayerEl.clientWidth;
+  if (!boardSize) return;
+  const sqSize = boardSize / 8;
+  pieceRegistry.forEach((rec) => {
+    let el = piecesLayerEl.querySelector(`[data-pid="${rec.id}"]`);
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'piece-token';
+      el.dataset.pid = rec.id;
+      const disc = document.createElement('div');
+      disc.className = 'piece-disc';
+      el.appendChild(disc);
+      piecesLayerEl.appendChild(el);
+    }
+    el.style.width = `${sqSize}px`;
+    el.style.height = `${sqSize}px`;
+    el.style.transform = `translate3d(${rec.c * sqSize}px, ${rec.r * sqSize}px, 0)`;
+    el.classList.toggle('user', isUser(rec.val));
+    el.classList.toggle('ai', isAi(rec.val));
+    el.classList.toggle('king', isKing(rec.val));
+    el.classList.toggle('captured', Boolean(rec.captured));
+    el.classList.toggle('selected', Boolean(selectedPiece && selectedPiece.r === rec.r && selectedPiece.c === rec.c && !rec.captured));
+  });
+  piecesLayerEl.querySelectorAll('.piece-token.captured').forEach(el => setTimeout(() => { if (el.classList.contains('captured')) el.remove(); }, 300));
+}
+
+function renderCheckers() {
+  const legalMoves = ckTurn === 'user' && !ckGameOver ? getAllPlayerMoves(ckBoard, 'user') : [];
+  const selectedMoves = selectedPiece ? legalMoves.filter(m => m.fromR === selectedPiece.r && m.fromC === selectedPiece.c) : [];
+  let userCnt = 0, aiCnt = 0;
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    const val = getValAt(ckBoard, r, c);
+    if (isUser(val)) userCnt++;
+    if (isAi(val)) aiCnt++;
+    const sq = checkersGridEl.children[r * 8 + c];
+    sq.classList.remove('highlight-move', 'highlight-capture');
+    const tm = selectedMoves.find(m => m.toR === r && m.toC === c);
+    if (tm) sq.classList.add(tm.isCapture ? 'highlight-capture' : 'highlight-move');
+  }
+  syncPiecePositions();
+  ckUserCountEl.textContent = userCnt;
+  ckAiCountEl.textContent = aiCnt;
+  checkCheckersEnd(userCnt, aiCnt);
+}
+
+function handleCheckersSquareClick(r, c) {
+  if (ckGameOver || ckTurn !== 'user') return;
+  const legalMoves = getAllPlayerMoves(ckBoard, 'user');
+  if (!legalMoves.length) return;
+  if (selectedPiece) {
+    const chosenMove = legalMoves.find(m => m.fromR === selectedPiece.r && m.fromC === selectedPiece.c && m.toR === r && m.toC === c);
+    if (chosenMove) {
+      ckBoard = applyMoveToBoard(ckBoard, chosenMove);
+      selectedPiece = null;
+      if (chosenMove.isCapture && getValidMovesForPiece(ckBoard, chosenMove.toR, chosenMove.toC).captureMoves.length > 0) {
+        selectedPiece = { r: chosenMove.toR, c: chosenMove.toC };
+        renderCheckers();
+        ckBanner.textContent = 'Ketma-ket urish mumkin!';
+        return;
+      }
+      ckBanner.textContent = '';
+      ckTurn = 'ai';
+      renderCheckers();
+      updateCheckersStatus();
+      if (!ckGameOver) aiTimer = setTimeout(runAiCheckersTurn, 420);
+      return;
+    }
+  }
+  if (isUser(getValAt(ckBoard, r, c)) && legalMoves.some(m => m.fromR === r && m.fromC === c)) {
+    selectedPiece = { r, c };
+    renderCheckers();
+  } else {
+    selectedPiece = null;
+    renderCheckers();
+  }
+}
+
+function runAiCheckersTurn() {
+  if (ckGameOver || ckTurn !== 'ai') return;
+  const moves = getAllPlayerMoves(ckBoard, 'ai');
+  if (!moves.length) { ckGameOver = true; ckBanner.textContent = '🎉 Siz g‘alaba qozondingiz!'; return; }
+  let bestMove = moves[0], bestScore = -Infinity;
+  for (const m of moves) {
+    let sc = Math.random() * 1.5 + (m.isCapture ? 12 : 0) + (m.toR === 7 && getValAt(ckBoard, m.fromR, m.fromC) === -1 ? 8 : 0);
+    if (sc > bestScore) { bestScore = sc; bestMove = m; }
+  }
+  ckBoard = applyMoveToBoard(ckBoard, bestMove);
+  ckTurn = 'user';
+  renderCheckers();
+  updateCheckersStatus();
+}
+
+function checkCheckersEnd(userCnt, aiCnt) {
+  if (ckGameOver) return;
+  if (aiCnt === 0) { ckGameOver = true; ckBanner.textContent = '🎉 Siz g‘alaba qozondingiz!'; }
+  else if (userCnt === 0) { ckGameOver = true; ckBanner.textContent = 'AI g‘alaba qozondi!'; }
+  else if (!getAllPlayerMoves(ckBoard, ckTurn).length) {
+    ckGameOver = true;
+    ckBanner.textContent = ckTurn === 'ai' ? '🎉 Siz yutdingiz!' : 'Yurish qolmadi.';
+  }
+}
+
+function updateCheckersStatus() {
+  if (ckGameOver) { ckStatus.textContent = 'Partiya yakunlandi'; return; }
+  ckDot.classList.toggle('ai', ckTurn === 'ai');
+  ckStatus.textContent = ckTurn === 'user' ? 'Sizning navbatingiz (Ko‘k)' : 'AI o‘ylamoqda...';
+}
+ckRestartBtn.addEventListener('click', initCheckers);
+
+// X VA 0
+const tttBoardEl = document.getElementById('tttBoard');
+const tttDot = document.getElementById('tttDot');
+const tttStatus = document.getElementById('tttStatus');
+const tttUserWinsEl = document.getElementById('tttUserWins');
+const tttAiWinsEl = document.getElementById('tttAiWins');
+const tttBanner = document.getElementById('tttBanner');
+const tttRestartBtn = document.getElementById('tttRestartBtn');
+
+let tttBoard = Array(9).fill(null), tttTurn = 'X', tttOver = false, tttUserWins = 0, tttAiWins = 0;
+const WIN_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+function checkTttWinner(b) {
+  for (const line of WIN_LINES) {
+    const [a, c1, c2] = line;
+    if (b[a] && b[a] === b[c1] && b[a] === b[c2]) return { winner: b[a], line };
+  }
+  return b.every(Boolean) ? { winner: 'draw', line: [] } : null;
+}
+
+function initTtt() {
+  tttBoard = Array(9).fill(null); tttTurn = 'X'; tttOver = false; tttBanner.textContent = '';
+  tttDot.classList.remove('ai'); tttStatus.textContent = 'Sizning navbatingiz (X)';
+  renderTtt();
+}
+
+function renderTtt(winLine = []) {
+  tttBoardEl.innerHTML = '';
+  tttBoard.forEach((mark, idx) => {
+    const cell = document.createElement('button');
+    cell.type = 'button';
+    cell.className = 'ttt-cell';
+    if (mark) { cell.classList.add(mark === 'X' ? 'x-mark' : 'o-mark'); cell.textContent = mark; }
+    if (winLine.includes(idx)) cell.classList.add('win-cell');
+    cell.addEventListener('click', () => handleTttClick(idx));
+    tttBoardEl.appendChild(cell);
+  });
+}
+
+function handleTttClick(idx) {
+  if (tttOver || tttTurn !== 'X' || tttBoard[idx]) return;
+  tttBoard[idx] = 'X';
+  const out = checkTttWinner(tttBoard);
+  if (out) { finishTtt(out); return; }
+  tttTurn = 'O
